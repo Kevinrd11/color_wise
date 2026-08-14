@@ -641,6 +641,10 @@ const selectors = {
   muralGallery: document.querySelector("[data-mural-gallery]"),
 };
 
+function refreshMotion() {
+  if (window.ColorWiseMotion) window.ColorWiseMotion.refresh();
+}
+
 function saveCart() {
   localStorage.setItem("col_orwise_cart", JSON.stringify(state.cart));
 }
@@ -664,9 +668,9 @@ function getCartTotals() {
   };
 }
 
-function productCard(product) {
+function productCard(product, index = 0) {
   return `
-    <article class="product-card">
+    <article class="product-card" data-reveal="up" style="--cw-delay: ${(index % 3) * 90}ms">
       <a class="product-image" href="#producto/${product.id}" aria-label="Ver ${product.name}">
         <img src="${product.image}" alt="${product.name}" style="object-position: ${product.position}" />
       </a>
@@ -690,12 +694,12 @@ function shopPieceCard(product, index) {
   const catalogNumber = String(index + 1).padStart(2, "0");
 
   return `
-    <article class="shop-piece" style="--piece-index: ${index}">
+    <article class="shop-piece" data-reveal="up" style="--piece-index: ${index}; --cw-delay: ${(index % 3) * 90}ms">
       <div class="shop-piece-register" aria-hidden="true">
         <span>Pieza ${catalogNumber}</span>
         <span>COL / CR</span>
       </div>
-      <a class="shop-piece-image" href="#producto/${product.id}" aria-label="Ver ${product.name}">
+      <a class="shop-piece-image" href="#producto/${product.id}" aria-label="Ver ${product.name}" data-reveal="${["mask-up", "mask-left", "mask-right"][index % 3]}" data-reveal-delay="${(index % 3) * 90 + 90}">
         <img loading="lazy" decoding="async" src="${product.image}" alt="${product.name}" style="object-position: ${product.position}" />
       </a>
       <div class="shop-piece-copy">
@@ -729,7 +733,7 @@ function artworkCard(product, index = 0, context = "") {
     const catalogNumber = String(index + 1).padStart(2, "0");
 
     return `
-      <article class="shop-artwork-piece" style="--artwork-index: ${index}">
+      <article class="shop-artwork-piece" data-reveal="up" style="--artwork-index: ${index}; --cw-delay: ${(index % 3) * 90}ms">
         <a href="#producto/${product.id}" class="shop-artwork-photo" aria-label="Ver ${product.name}">
           <span class="shop-artwork-frame" aria-hidden="true"></span>
           <img loading="lazy" decoding="async" src="${product.image}" alt="${product.name}" style="object-position: ${product.position}" />
@@ -747,9 +751,13 @@ function artworkCard(product, index = 0, context = "") {
     `;
   }
 
+  /* La dirección de la máscara alterna para que la rejilla no se descubra
+     siempre igual, como al recorrer una sala. */
+  const masks = ["mask-up", "mask-left", "mask-right"];
+
   return `
-    <article class="artwork-card">
-      <a href="#producto/${product.id}" class="artwork-photo" aria-label="Ver ${product.name}">
+    <article class="artwork-card" data-reveal="up" style="--cw-delay: ${(index % 3) * 90}ms">
+      <a href="#producto/${product.id}" class="artwork-photo" aria-label="Ver ${product.name}" data-reveal="${masks[index % masks.length]}" data-reveal-delay="${(index % 3) * 90 + 90}">
         <img src="${product.image}" alt="${product.name}" style="object-position: ${product.position}" />
         <span class="artwork-badge">${product.artworkType || "Cuadro disponible"}</span>
         <div class="artwork-caption">
@@ -765,9 +773,9 @@ function artworkCard(product, index = 0, context = "") {
 function muralPlate(piece, index, layout) {
   const catalogNumber = String(index + 1).padStart(2, "0");
   return `
-    <article class="mural-plate mural-plate--${layout}" style="--mural-index: ${index}">
+    <article class="mural-plate mural-plate--${layout}" data-reveal="${index % 2 === 0 ? "left" : "right"}" style="--mural-index: ${index}">
       <figure>
-        <div class="mural-plate-image">
+        <div class="mural-plate-image" data-reveal="${index % 2 === 0 ? "mask-left" : "mask-right"}" data-reveal-delay="140">
           <img
             src="${piece.image}"
             alt="${piece.title}. ${piece.description}"
@@ -819,8 +827,8 @@ function renderMurals() {
       ${muralPlate(pieces[2], 2, "panorama")}
     </div>
 
-    <figure class="mural-detail-study">
-      <div>
+    <figure class="mural-detail-study" data-reveal="up">
+      <div data-reveal="mask-up" data-reveal-delay="140">
         <img
           src="${pieces[0].image}"
           alt="Detalle de ${pieces[0].title}"
@@ -863,7 +871,7 @@ function renderCategories() {
   selectors.categoryCards.innerHTML = categories
     .map(
       (category, index) => `
-        <a class="category-card category-card-${category.id}" href="#categoria/${category.id}" aria-label="Explorar ${category.label}">
+        <a class="category-card category-card-${category.id}" href="#categoria/${category.id}" aria-label="Explorar ${category.label}" data-reveal="up">
           <img loading="lazy" decoding="async" src="${category.image}" alt="${category.imageAlt || category.label}" style="object-position: ${category.position}" />
           <span class="category-card-index">0${index + 1}</span>
           <span class="category-card-mark" aria-hidden="true"></span>
@@ -918,6 +926,8 @@ function renderShop() {
     button.classList.toggle("is-active", isActive);
     button.setAttribute("aria-pressed", String(isActive));
   });
+
+  refreshMotion();
 }
 
 function renderCategory(categoryId = "arenal") {
@@ -932,6 +942,8 @@ function renderCategory(categoryId = "arenal") {
   selectors.categoryTabs.querySelectorAll("a").forEach((link) => {
     link.classList.toggle("is-active", link.getAttribute("href") === `#categoria/${category.id}`);
   });
+
+  refreshMotion();
 }
 
 function renderProduct(productId = products[0].id) {
@@ -1099,6 +1111,7 @@ function setActiveView(viewName) {
   selectors.nav.classList.remove("is-open");
   selectors.menuToggle.setAttribute("aria-expanded", "false");
   window.scrollTo({ top: 0, behavior: "smooth" });
+  refreshMotion();
 }
 
 function route() {

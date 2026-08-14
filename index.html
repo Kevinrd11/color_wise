@@ -14,7 +14,21 @@
       href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,650&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=18" />
+    <link rel="stylesheet" href="styles.css?v=31" />
+    <script>
+      /* Marca la página como animable antes del primer pintado, para que los
+         revelados no provoquen un parpadeo. Si por cualquier motivo motion.js
+         no llegara a ejecutarse, la marca se retira y todo queda visible. */
+      (function () {
+        var root = document.documentElement;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (!("IntersectionObserver" in window)) return;
+        root.classList.add("cw-motion");
+        window.setTimeout(function () {
+          if (!root.classList.contains("cw-motion-ready")) root.classList.remove("cw-motion");
+        }, 4000);
+      })();
+    </script>
   </head>
   <body>
     <header class="site-header" data-header>
@@ -45,7 +59,14 @@
     <main>
       <section class="view is-active" id="view-inicio" data-view="inicio">
         <div class="hero">
-          <img src="assets/col-orwise-hero.png" alt="Obras, joyería y pinturas inspiradas en Costa Rica" />
+          <img
+            src="assets/kim-bosque-perezoso.jpeg"
+            alt="Kim sentada en el bosque sosteniendo su cuadro de un perezoso sobre un sol naranja"
+            width="1200"
+            height="1600"
+            fetchpriority="high"
+            decoding="async"
+          />
           <div class="hero-copy">
             <p class="eyebrow">Hecho a mano en Costa Rica</p>
             <h1 class="hero-title">
@@ -66,29 +87,30 @@
         </div>
 
         <section class="section section-tight category-section">
-          <div class="section-heading">
+          <span class="cw-pigment" aria-hidden="true"></span>
+          <div class="section-heading" data-reveal="up">
             <p class="eyebrow">Explorar por formato</p>
             <h2>Categorías</h2>
           </div>
-          <div class="category-grid" data-category-cards></div>
+          <div class="category-grid" data-category-cards data-reveal-group data-reveal-step="110"></div>
         </section>
 
         <section class="mural-editorial" aria-labelledby="home-mural-title">
-          <div class="mural-catalog-line" aria-hidden="true">
+          <div class="mural-catalog-line" aria-hidden="true" data-reveal="fade">
             <span>03 / Murales</span>
             <span>Obra mural · Pintada a mano</span>
           </div>
 
           <div class="mural-canvas">
-            <h2 class="mural-editorial-title" id="home-mural-title">
+            <h2 class="mural-editorial-title" id="home-mural-title" data-reveal="up">
               <span class="mural-title-lead">Arte que</span>
               <span class="mural-title-accent">transforma</span>
               <span class="mural-title-end">espacios</span>
             </h2>
 
-            <figure class="mural-artwork">
+            <figure class="mural-artwork" data-reveal="fade" data-reveal-delay="120">
               <div class="mural-artwork-shadow" aria-hidden="true"></div>
-              <div class="mural-artwork-main">
+              <div class="mural-artwork-main" data-reveal="up" data-reveal-delay="180">
                 <img
                   src="Galeria/mural-9.jpeg"
                   alt="Mural pintado a mano por Kim con una mujer, un colibrí y un jaguar en el bosque"
@@ -99,15 +121,15 @@
               <figcaption>Un espacio convertido en relato</figcaption>
             </figure>
 
-            <div class="mural-detail mural-detail-portrait" aria-hidden="true">
+            <div class="mural-detail mural-detail-portrait" aria-hidden="true" data-reveal="left" data-reveal-delay="320">
               <img src="Galeria/mural-9.jpeg" alt="" loading="lazy" decoding="async" />
             </div>
 
-            <div class="mural-detail mural-detail-fauna" aria-hidden="true">
+            <div class="mural-detail mural-detail-fauna" aria-hidden="true" data-reveal="right" data-reveal-delay="420">
               <img src="Galeria/mural-9.jpeg" alt="" loading="lazy" decoding="async" />
             </div>
 
-            <aside class="mural-artist-note" aria-label="Información sobre murales por encargo">
+            <aside class="mural-artist-note" aria-label="Información sobre murales por encargo" data-reveal="right" data-reveal-delay="380">
               <span class="mural-note-label">Murales por encargo</span>
               <p>
                 Murales creados a medida para hogares, comercios, hoteles y espacios que buscan contar una
@@ -122,43 +144,45 @@
               </a>
             </aside>
 
-            <svg class="mural-gesture-line" viewBox="0 0 300 150" aria-hidden="true" focusable="false">
-              <path d="M7 128 C77 138 81 41 168 59 C213 69 240 43 289 10" />
-              <path d="M278 9 C282 8 286 8 292 9 C289 14 286 18 282 21" />
+            <svg class="mural-gesture-line" viewBox="0 0 300 150" aria-hidden="true" focusable="false" data-reveal="draw" data-reveal-delay="460">
+              <path pathLength="1" d="M7 128 C77 138 81 41 168 59 C213 69 240 43 289 10" />
+              <path pathLength="1" d="M278 9 C282 8 286 8 292 9 C289 14 286 18 282 21" />
             </svg>
           </div>
         </section>
 
         <section class="artist-notebook" aria-labelledby="home-artist-title">
-          <div class="artist-notebook-index" aria-hidden="true">
+          <div class="artist-notebook-index" aria-hidden="true" data-reveal="fade">
             <span>01 / La artista</span>
             <span>Naturaleza · memoria · color</span>
           </div>
 
           <div class="artist-notebook-page">
-            <h2 class="artist-notebook-title" id="home-artist-title">
+            <h2 class="artist-notebook-title" id="home-artist-title" data-reveal="up">
               <span class="artist-title-intro">Kim pinta</span>
               <span class="artist-title-landscapes">los paisajes</span>
               <span class="artist-title-memory">que permanecen<br />en la memoria</span>
             </h2>
 
-            <figure class="artist-portrait">
+            <figure class="artist-portrait" data-reveal="fade" data-reveal-delay="140">
               <span class="artist-portrait-paper" aria-hidden="true"></span>
               <span class="artist-paper-tape" aria-hidden="true"></span>
-              <div class="artist-portrait-image">
+              <div class="artist-portrait-image" data-reveal="up" data-reveal-delay="220">
                 <img
-                  src="assets/kim-studio.png"
-                  alt="Kim pintando un paisaje del volcán Arenal en su estudio"
+                  src="assets/kim-pintando-perezoso.jpeg"
+                  alt="Kim pintando a mano el rostro de un perezoso sobre el lienzo, con el pincel apoyado en la pintura"
+                  width="1200"
+                  height="1600"
                   loading="lazy"
                   decoding="async"
                 />
               </div>
-              <figcaption>En el estudio, cerca del Arenal</figcaption>
+              <figcaption>En el estudio, pincel en mano</figcaption>
             </figure>
 
-            <aside class="artist-process-detail" aria-label="Detalle del proceso de Kim">
+            <aside class="artist-process-detail" aria-label="Detalle del proceso de Kim" data-reveal="right" data-reveal-delay="420">
               <div class="artist-detail-window" aria-hidden="true">
-                <img src="assets/kim-studio.png" alt="" loading="lazy" decoding="async" />
+                <img src="assets/kim-pintando-perezoso.jpeg" alt="" width="1200" height="1600" loading="lazy" decoding="async" />
               </div>
               <p>Pintado lentamente,<br />capa por capa</p>
               <svg viewBox="0 0 170 76" aria-hidden="true" focusable="false">
@@ -167,20 +191,20 @@
               </svg>
             </aside>
 
-            <div class="artist-editorial-copy">
-              <p class="artist-copy-label">La artista</p>
-              <p class="artist-copy-fragment artist-copy-fragment-first">
+            <div class="artist-editorial-copy" data-reveal-group data-reveal-step="150">
+              <p class="artist-copy-label" data-reveal="up">La artista</p>
+              <p class="artist-copy-fragment artist-copy-fragment-first" data-reveal="up">
                 Entre cuadernos de bocetos, caminatas y mercados artesanales, Kim encuentra inspiración en
                 <strong>el color cambiante de Costa Rica.</strong>
               </p>
-              <p class="artist-copy-fragment artist-copy-fragment-second">
+              <p class="artist-copy-fragment artist-copy-fragment-second" data-reveal="up">
                 Cada pieza conserva una huella de su proceso: pincel, textura, hilo, piedra o papel.
               </p>
             </div>
 
-            <blockquote class="artist-notebook-quote">“Crear es volver a mirar.”</blockquote>
+            <blockquote class="artist-notebook-quote" data-reveal="up" data-reveal-delay="480">“Crear es volver a mirar.”</blockquote>
 
-            <div class="artist-notebook-link-wrap">
+            <div class="artist-notebook-link-wrap" data-reveal="up" data-reveal-delay="560">
               <span aria-hidden="true">Una historia hecha a mano</span>
               <a class="artist-notebook-link" href="#artista">
                 <span>Conocer a Kim</span>
@@ -302,7 +326,8 @@
         </section>
 
         <section class="social-section">
-          <div>
+          <span class="cw-pigment" aria-hidden="true"></span>
+          <div data-reveal="left">
             <p class="eyebrow">Instagram</p>
             <a class="instagram-link" href="https://www.instagram.com/col_orwise/" target="_blank" rel="noreferrer">
               <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -314,28 +339,42 @@
             </a>
             <p>Procesos, piezas recién terminadas y pequeños momentos del taller.</p>
           </div>
-          <div class="insta-grid" aria-label="Mosaico visual de Instagram">
-            <a href="https://www.instagram.com/col_orwise/" target="_blank" rel="noreferrer">
+          <div class="insta-grid" aria-label="Mosaico visual de Instagram" data-reveal-group data-reveal-step="120">
+            <a data-reveal="mask-up" href="https://www.instagram.com/col_orwise/" target="_blank" rel="noreferrer">
               <img src="Galeria/cuadro-jaguar.jpeg" alt="Cuadro de jaguar y rana de ojos rojos de Color Wise" />
             </a>
-            <a href="https://www.instagram.com/col_orwise/" target="_blank" rel="noreferrer">
+            <a data-reveal="mask-left" href="https://www.instagram.com/col_orwise/" target="_blank" rel="noreferrer">
               <img src="Galeria/cuadro-tucan.jpeg" alt="Cuadro de tucán tropical de Color Wise" />
             </a>
-            <a href="https://www.instagram.com/col_orwise/" target="_blank" rel="noreferrer">
+            <a data-reveal="mask-down" href="https://www.instagram.com/col_orwise/" target="_blank" rel="noreferrer">
               <img src="Galeria/mural-9.jpeg" alt="Mural personalizado pintado por Color Wise" />
             </a>
-            <a href="https://www.instagram.com/col_orwise/" target="_blank" rel="noreferrer">
+            <a data-reveal="mask-right" href="https://www.instagram.com/col_orwise/" target="_blank" rel="noreferrer">
               <img src="Galeria/Cuadro-Perezoso.jpeg" alt="Cuadro de perezoso entre hojas de Color Wise" />
             </a>
           </div>
         </section>
 
         <section class="newsletter">
-          <div>
+          <span class="cw-pigment" aria-hidden="true"></span>
+          <figure class="newsletter-figure">
+            <div class="newsletter-figure-frame" data-reveal="mask-left">
+              <img
+                src="assets/kim-taller-jaguar.jpeg"
+                alt="Kim en su taller sosteniendo un cuadro de un jaguar entre hojas tropicales"
+                width="1200"
+                height="1600"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>Desde el taller</figcaption>
+          </figure>
+          <div data-reveal="left">
             <p class="eyebrow">Notas del taller</p>
             <h2>Recibe nuevas colecciones y fechas de encargos</h2>
           </div>
-          <form data-newsletter-form>
+          <form data-newsletter-form data-reveal="right" data-reveal-delay="140">
             <label>
               <span>Correo electrónico</span>
               <input type="email" placeholder="tu@email.com" required />
@@ -380,7 +419,7 @@
         </header>
 
         <section class="shop-artworks" aria-label="Selección actual de pintura">
-          <div class="shop-artworks-index" aria-hidden="true">
+          <div class="shop-artworks-index" aria-hidden="true" data-reveal="fade">
             <span>Pintura / selección actual</span>
             <span>Hecha a mano · Pieza única</span>
           </div>
@@ -391,19 +430,19 @@
         </section>
 
         <section class="shop-layout" aria-labelledby="shop-catalog-title">
-          <header class="shop-catalog-heading">
+          <header class="shop-catalog-heading" data-reveal="up">
             <p>Archivo de color</p>
             <h2 id="shop-catalog-title">La colección,<br /><em>pieza a pieza</em></h2>
             <span>Explora por formato o recorre la selección completa.</span>
           </header>
 
-          <aside class="filters" aria-label="Filtros de tienda">
+          <aside class="filters" aria-label="Filtros de tienda" data-reveal="left" data-reveal-delay="120">
             <h3>Filtrar colección</h3>
             <div class="filter-group" data-shop-filters></div>
           </aside>
 
           <div class="shop-catalog-body">
-            <div class="shop-toolbar">
+            <div class="shop-toolbar" data-reveal="fade">
               <p><strong data-shop-count aria-live="polite">0</strong> piezas en esta selección</p>
               <label>
                 <span>Ordenar</span>
@@ -456,9 +495,9 @@
 
           <div class="mural-gallery" data-mural-gallery aria-label="Portafolio de murales"></div>
 
-          <p class="mural-hand-note" aria-hidden="true">Cada pared guarda una posibilidad</p>
+          <p class="mural-hand-note" aria-hidden="true" data-reveal="fade">Cada pared guarda una posibilidad</p>
 
-          <footer class="mural-invitation">
+          <footer class="mural-invitation" data-reveal="up">
             <span class="mural-invitation-number" aria-hidden="true">09 / TU ESPACIO</span>
             <div>
               <p class="mural-invitation-kicker">Intervenciones por encargo</p>
@@ -473,8 +512,8 @@
                 </svg>
               </a>
             </div>
-            <svg class="mural-invitation-stroke" viewBox="0 0 420 66" aria-hidden="true" focusable="false">
-              <path d="M8 43 C95 17 183 57 273 28 C323 12 363 24 410 13" />
+            <svg class="mural-invitation-stroke" viewBox="0 0 420 66" aria-hidden="true" focusable="false" data-reveal="draw" data-reveal-delay="320">
+              <path pathLength="1" d="M8 43 C95 17 183 57 273 28 C323 12 363 24 410 13" />
             </svg>
           </footer>
         </section>
@@ -610,7 +649,7 @@
 
               <figure class="artist-profile-portrait">
                 <span class="artist-profile-tape" aria-hidden="true"></span>
-                <div class="artist-profile-image">
+                <div class="artist-profile-image" data-reveal="mask-up" data-reveal-delay="260">
                   <img
                     src="assets/kim-studio.png"
                     alt="Kim vista de perfil pintando un paisaje del volcán Arenal, rodeada de pinceles, joyería y materiales"
@@ -621,7 +660,7 @@
                   />
                   <span class="artist-photo-register" aria-hidden="true"></span>
                 </div>
-                <figcaption>
+                <figcaption data-reveal="fade" data-reveal-delay="900">
                   <span>Kim · Color Wise</span>
                   <small>En su espacio creativo</small>
                 </figcaption>
@@ -635,17 +674,17 @@
                 </p>
               </article>
 
-              <svg class="artist-profile-pencil-line" viewBox="0 0 720 220" aria-hidden="true" focusable="false">
-                <path d="M12 171 C137 191 189 62 325 87 C459 111 520 35 705 24" />
-                <path d="M690 18 L708 24 L694 35" />
+              <svg class="artist-profile-pencil-line" viewBox="0 0 720 220" aria-hidden="true" focusable="false" data-reveal="draw" data-reveal-delay="620">
+                <path pathLength="1" d="M12 171 C137 191 189 62 325 87 C459 111 520 35 705 24" />
+                <path pathLength="1" d="M690 18 L708 24 L694 35" />
               </svg>
             </div>
           </header>
 
           <section class="artist-letter" aria-label="Historia y manera de crear de Kim">
-            <p class="artist-letter-label">Retrato / Color Wise</p>
+            <p class="artist-letter-label" data-reveal="fade">Retrato / Color Wise</p>
 
-            <article class="artist-letter-opening">
+            <article class="artist-letter-opening" data-reveal="up">
               <p>
                 Color Wise es su espacio de exploración. Pintura, papel, joyería y objetos pequeños nacen del
                 contacto cotidiano con Costa Rica y de una forma de trabajar que conserva la cercanía del taller.
@@ -656,15 +695,15 @@
               </p>
             </article>
 
-            <aside class="artist-method-note" aria-labelledby="artist-method-title">
+            <aside class="artist-method-note" aria-labelledby="artist-method-title" data-reveal="right">
               <span class="artist-method-tape" aria-hidden="true"></span>
               <p>Nota de estudio</p>
               <h2 id="artist-method-title">Su manera de crear</h2>
               <strong>Observar primero.<br />Crear lentamente.<br />Dejar que cada material encuentre su forma.</strong>
             </aside>
 
-            <figure class="artist-hands-detail">
-              <div>
+            <figure class="artist-hands-detail" data-reveal="fade">
+              <div data-reveal="mask-left" data-reveal-delay="140">
                 <img
                   src="assets/kim-studio.png"
                   alt="Detalle de la mano de Kim pintando entre pinceles, papeles, joyería y materiales de trabajo"
@@ -677,7 +716,7 @@
               <figcaption><span>DETALLE / MISMA FOTOGRAFÍA</span> Manos, pincel y materiales</figcaption>
             </figure>
 
-            <article class="artist-letter-process">
+            <article class="artist-letter-process" data-reveal="up">
               <p>
                 Kim trabaja en series pequeñas para que cada obra conserve atención real. Algunas piezas empiezan
                 como apuntes de plantas, aves o montañas; otras surgen al combinar materiales, piedras, cuentas y
@@ -685,7 +724,7 @@
               </p>
             </article>
 
-            <aside class="artist-arenal-note">
+            <aside class="artist-arenal-note" data-reveal="left">
               <span>Arenal / territorio y color</span>
               <p>
                 El volcán Arenal aparece como un punto de referencia que conecta el territorio con una paleta
@@ -694,17 +733,17 @@
             </aside>
 
             <section class="artist-inspirations" aria-labelledby="artist-inspirations-title">
-              <div>
+              <div data-reveal="up">
                 <p>Una mirada que vuelve a lo cercano</p>
                 <h2 id="artist-inspirations-title">Lo que inspira<br /><em>su mirada</em></h2>
               </div>
-              <div class="artist-inspiration-field" aria-label="Paisajes, color, naturaleza, memoria, materiales y vida cotidiana">
-                <span class="artist-inspiration-landscapes">Paisajes</span>
-                <span class="artist-inspiration-color">Color</span>
-                <span class="artist-inspiration-nature">Naturaleza</span>
-                <span class="artist-inspiration-memory">Memoria</span>
-                <span class="artist-inspiration-materials">Materiales</span>
-                <span class="artist-inspiration-life">Vida cotidiana</span>
+              <div class="artist-inspiration-field" aria-label="Paisajes, color, naturaleza, memoria, materiales y vida cotidiana" data-reveal-group data-reveal-step="110">
+                <span class="artist-inspiration-landscapes" data-reveal="up">Paisajes</span>
+                <span class="artist-inspiration-color" data-reveal="up">Color</span>
+                <span class="artist-inspiration-nature" data-reveal="up">Naturaleza</span>
+                <span class="artist-inspiration-memory" data-reveal="up">Memoria</span>
+                <span class="artist-inspiration-materials" data-reveal="up">Materiales</span>
+                <span class="artist-inspiration-life" data-reveal="up">Vida cotidiana</span>
                 <svg viewBox="0 0 860 250" aria-hidden="true" focusable="false">
                   <path d="M18 167 C142 52 220 210 355 108 C455 32 560 197 713 88 C761 54 806 55 842 23" />
                   <path d="M203 30 V212 M196 41 H210 M196 199 H210" />
@@ -746,7 +785,7 @@
           <section class="custom-storyboard" aria-label="Archivo visual de piezas personalizadas">
             <div class="custom-story-opening">
               <figure class="custom-photo custom-photo--hero" style="--custom-photo-index: 0">
-                <div class="custom-photo-paper">
+                <div class="custom-photo-paper" data-reveal="mask-up">
                   <span class="custom-photo-tape" aria-hidden="true"></span>
                   <img
                     src="Galeria/personalizadas/perso7.jpeg"
@@ -760,7 +799,7 @@
                 <figcaption><span>01</span> Piezas creadas especialmente para ti</figcaption>
               </figure>
 
-              <aside class="custom-possibilities" aria-labelledby="custom-possibilities-title">
+              <aside class="custom-possibilities" aria-labelledby="custom-possibilities-title" data-reveal="right">
                 <p>Un encargo se construye contigo</p>
                 <h2 id="custom-possibilities-title">Puedes personalizar</h2>
                 <ul>
@@ -774,7 +813,7 @@
               </aside>
 
               <figure class="custom-photo custom-photo--memory" style="--custom-photo-index: 1">
-                <div class="custom-photo-paper">
+                <div class="custom-photo-paper" data-reveal="mask-left">
                   <img
                     src="Galeria/personalizadas/perso3.jpeg"
                     alt="Mano sosteniendo una pintura pequeña de dos personas frente al mar"
@@ -788,11 +827,11 @@
               </figure>
             </div>
 
-            <p class="custom-margin-signature" aria-hidden="true">Pensado contigo, creado por Kim</p>
+            <p class="custom-margin-signature" aria-hidden="true" data-reveal="fade">Pensado contigo, creado por Kim</p>
 
             <div class="custom-memory-spread">
               <figure class="custom-photo custom-photo--place" style="--custom-photo-index: 2">
-                <div class="custom-photo-paper">
+                <div class="custom-photo-paper" data-reveal="mask-right">
                   <img
                     src="Galeria/personalizadas/perso8.jpeg"
                     alt="Pintura pequeña de una persona sentada junto a un perro frente a una estructura y una cerca"
@@ -806,7 +845,7 @@
               </figure>
 
               <figure class="custom-photo custom-photo--people" style="--custom-photo-index: 3">
-                <div class="custom-photo-paper">
+                <div class="custom-photo-paper" data-reveal="mask-down">
                   <span class="custom-photo-tape custom-photo-tape--side" aria-hidden="true"></span>
                   <img
                     src="Galeria/personalizadas/perso1.jpeg"
@@ -820,7 +859,7 @@
                 <figcaption><span>04</span> Detalles elegidos contigo</figcaption>
               </figure>
 
-              <aside class="custom-conversation-note">
+              <aside class="custom-conversation-note" data-reveal="left">
                 <span>De la conversación a la pieza</span>
                 <p>Antes de iniciar, Kim propone paleta, composición y materiales.</p>
                 <svg viewBox="0 0 220 76" aria-hidden="true" focusable="false">
@@ -830,7 +869,7 @@
               </aside>
 
               <figure class="custom-photo custom-photo--pet" style="--custom-photo-index: 4">
-                <div class="custom-photo-paper">
+                <div class="custom-photo-paper" data-reveal="mask-up">
                   <img
                     src="Galeria/personalizadas/perso13.jpeg"
                     alt="Pintura pequeña de un perro blanco junto a un oso de peluche sobre fondo azul"
@@ -844,7 +883,7 @@
               </figure>
 
               <figure class="custom-photo custom-photo--celebration" style="--custom-photo-index: 5">
-                <div class="custom-photo-paper">
+                <div class="custom-photo-paper" data-reveal="mask-left">
                   <img
                     src="Galeria/personalizadas/perso20.jpeg"
                     alt="Mano sosteniendo una pintura pequeña de un perro negro y blanco con decoración festiva"
@@ -858,7 +897,7 @@
               </figure>
 
               <figure class="custom-photo custom-photo--landscape" style="--custom-photo-index: 6">
-                <div class="custom-photo-paper">
+                <div class="custom-photo-paper" data-reveal="mask-right">
                   <img
                     src="Galeria/personalizadas/perso21.jpeg"
                     alt="Pintura pequeña de un perro blanco y gris en un paisaje verde"
@@ -872,7 +911,7 @@
               </figure>
             </div>
 
-            <details class="custom-archive">
+            <details class="custom-archive" data-reveal="up">
               <summary>
                 <span>Explorar el archivo</span>
                 <strong>5 piezas más</strong>
@@ -940,7 +979,7 @@
             </details>
           </section>
 
-          <section class="custom-request" aria-labelledby="custom-request-title">
+          <section class="custom-request" aria-labelledby="custom-request-title" data-reveal="up">
             <header>
               <p>Comenzar una conversación</p>
               <h2 id="custom-request-title">Cuéntanos la historia<br />que quieres convertir <em>en arte</em></h2>
@@ -990,7 +1029,7 @@
           <p>Consultas por piezas disponibles, colaboraciones, envíos dentro de Costa Rica o regalos personalizados.</p>
         </div>
         <section class="contact-layout">
-          <form class="contact-form" data-contact-form>
+          <form class="contact-form" data-contact-form data-reveal="left">
             <label>
               <span>Nombre</span>
               <input type="text" required />
@@ -1006,7 +1045,7 @@
             <button class="btn btn-primary" type="submit">Enviar mensaje</button>
             <p class="form-note" data-contact-status aria-live="polite"></p>
           </form>
-          <aside class="contact-card">
+          <aside class="contact-card" data-reveal="right" data-reveal-delay="140">
             <h2>COL_ORWISE</h2>
             <p>Costa Rica</p>
             <a href="mailto:hola@colorwise.cr">hola@colorwise.cr</a>
@@ -1034,6 +1073,7 @@
       <p class="footer-note">Prototipo de tienda virtual responsive.</p>
     </footer>
 
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4"></script>
+    <script src="motion.js?v=6"></script>
   </body>
 </html>

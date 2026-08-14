@@ -282,7 +282,7 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 58% 50%;
+  object-position: 50% 42%;
   transform: scale(1.015);
 }
 
@@ -1409,45 +1409,9 @@ p {
   transform: rotate(3deg);
 }
 
-@keyframes mural-piece-in {
-  from {
-    opacity: 0;
-    translate: 0 1.8rem;
-  }
-
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-
-@supports (animation-timeline: view()) {
-  .mural-editorial-title,
-  .mural-artwork,
-  .mural-detail,
-  .mural-artist-note,
-  .mural-gesture-line {
-    animation: mural-piece-in both;
-    animation-timeline: view();
-  }
-
-  .mural-editorial-title {
-    animation-range: entry 6% cover 25%;
-  }
-
-  .mural-artwork {
-    animation-range: entry 10% cover 31%;
-  }
-
-  .mural-detail,
-  .mural-gesture-line {
-    animation-range: entry 17% cover 36%;
-  }
-
-  .mural-artist-note {
-    animation-range: entry 22% cover 41%;
-  }
-}
+/* El revelado de esta composición lo gobierna la capa de movimiento
+   (data-reveal en el marcado), no una línea de tiempo de scroll: así se
+   comporta igual en todos los navegadores y no se rehace al subir. */
 
 .split-section {
   display: grid;
@@ -1671,8 +1635,8 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 77% 60%;
-  transform: scale(2.55) translate(-12%, 5%);
+  object-position: 46% 44%;
+  transform: scale(1.75);
   transition: transform 650ms cubic-bezier(0.2, 0.72, 0.17, 1);
 }
 
@@ -1681,7 +1645,7 @@ p {
 }
 
 .artist-process-detail:hover .artist-detail-window img {
-  transform: scale(2.65) translate(-12%, 5%);
+  transform: scale(1.85);
 }
 
 .artist-process-detail p {
@@ -1894,62 +1858,16 @@ p {
   transform: rotate(-4deg);
 }
 
-@keyframes artist-notebook-in {
-  from {
-    opacity: 0;
-    translate: 0 1.7rem;
-  }
-
-  to {
-    opacity: 1;
-    translate: 0 0;
-  }
+/* Igual que en la composición mural: el revelado llega desde data-reveal.
+   El subrayado del fragmento se traza cuando el bloque ya se ha revelado. */
+.cw-motion .artist-copy-fragment-first strong::after {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 900ms var(--cw-ease) 260ms;
 }
 
-@keyframes artist-underline-in {
-  from {
-    transform: scaleX(0);
-  }
-
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@supports (animation-timeline: view()) {
-  .artist-notebook-title,
-  .artist-portrait,
-  .artist-process-detail,
-  .artist-editorial-copy,
-  .artist-notebook-quote,
-  .artist-notebook-link-wrap {
-    animation: artist-notebook-in both;
-    animation-timeline: view();
-  }
-
-  .artist-notebook-title {
-    animation-range: entry 5% cover 23%;
-  }
-
-  .artist-portrait {
-    animation-range: entry 9% cover 29%;
-  }
-
-  .artist-editorial-copy {
-    animation-range: entry 15% cover 34%;
-  }
-
-  .artist-process-detail,
-  .artist-notebook-quote,
-  .artist-notebook-link-wrap {
-    animation-range: entry 21% cover 39%;
-  }
-
-  .artist-copy-fragment-first strong::after {
-    animation: artist-underline-in both;
-    animation-timeline: view();
-    animation-range: entry 23% cover 39%;
-  }
+.cw-motion .artist-editorial-copy.is-revealed .artist-copy-fragment-first strong::after {
+  transform: scaleX(1);
 }
 
 .process-section {
@@ -2960,16 +2878,8 @@ p {
   padding-bottom: clamp(6rem, 12vw, 12rem);
 }
 
-#view-murales .mural-plate,
-#view-murales .mural-detail-study {
-  opacity: 0;
-  transform: translateY(2.2rem);
-}
-
-#view-murales.is-active .mural-plate,
-#view-murales.is-active .mural-detail-study {
-  animation: mural-plate-reveal 800ms calc(300ms + var(--mural-index, 2) * 90ms) cubic-bezier(0.2, 0.72, 0.2, 1) forwards;
-}
+/* Las láminas ya no entran todas al abrir la vista: cada una se revela al
+   llegar a pantalla (data-reveal), como quien recorre una sala. */
 
 #view-murales .mural-plate figure,
 #view-murales .mural-detail-study {
@@ -3232,10 +3142,6 @@ p {
   transform: rotate(0.65deg);
 }
 
-#view-murales.is-active .mural-plate--lettering {
-  animation-name: mural-plate-reveal-tilted;
-}
-
 #view-murales .mural-plate--lettering-alt {
   width: 72%;
   margin-left: auto;
@@ -3400,20 +3306,6 @@ p {
 @keyframes mural-brush-in {
   to {
     transform: scaleX(1);
-  }
-}
-
-@keyframes mural-plate-reveal {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes mural-plate-reveal-tilted {
-  to {
-    opacity: 1;
-    transform: translateY(0) rotate(0.65deg);
   }
 }
 
@@ -4510,7 +4402,8 @@ fieldset input {
   }
 
   .hero img {
-    object-position: 52% 50%;
+    object-position: 54% 40%;
+    transform: scale(1.18);
   }
 
   .hero-copy {
@@ -4715,7 +4608,8 @@ fieldset input {
   }
 
   .hero img {
-    object-position: 44% 50%;
+    object-position: 56% 26%;
+    transform: scale(1.72);
   }
 
   .hero-copy {
@@ -5512,8 +5406,6 @@ fieldset input {
 
 .shop-artwork-piece {
   min-width: 0;
-  animation: shop-piece-in 680ms cubic-bezier(0.2, 0.72, 0.17, 1) both;
-  animation-delay: calc(var(--artwork-index) * 65ms);
 }
 
 .shop-artwork-piece:nth-child(3n + 2) {
@@ -5844,8 +5736,6 @@ fieldset input {
 
 .shop-piece {
   min-width: 0;
-  animation: shop-piece-in 640ms cubic-bezier(0.2, 0.72, 0.17, 1) both;
-  animation-delay: calc(var(--piece-index) * 35ms);
 }
 
 .shop-piece:nth-child(3n + 2) {
@@ -6596,14 +6486,10 @@ fieldset input {
   align-items: start;
 }
 
+/* Las fotografías del storyboard se descubren al llegar a pantalla, no al
+   abrir la vista: la entrada la gobierna data-reveal en .custom-photo-paper. */
 #view-personalizadas .custom-photo {
   margin: 0;
-  opacity: 0;
-  transform: translateY(2rem);
-}
-
-#view-personalizadas.is-active .custom-photo {
-  animation: custom-photo-enter 800ms calc(260ms + var(--custom-photo-index, 0) * 90ms) cubic-bezier(0.2, 0.72, 0.2, 1) forwards;
 }
 
 #view-personalizadas .custom-photo-paper {
@@ -7154,13 +7040,6 @@ fieldset input {
 @keyframes custom-arrow-show {
   to {
     opacity: 1;
-  }
-}
-
-@keyframes custom-photo-enter {
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -8231,4 +8110,578 @@ fieldset input {
   #view-artista .artist-hands-detail img {
     transition: none;
   }
+}
+
+/* ==========================================================================
+   CAPA DE MOVIMIENTO · Color Wise
+   --------------------------------------------------------------------------
+   Un solo sistema de revelados para toda la página, gobernado por motion.js.
+   Solo se anima opacity, translate y clip-path para que el navegador pueda
+   componer sin recalcular diseño. Se usa la propiedad independiente
+   `translate` en lugar de `transform` para no pisar las transformaciones
+   propias de cada componente (rotaciones, desplazamientos de rejilla, hover).
+   ========================================================================== */
+
+:root {
+  --cw-ease: cubic-bezier(0.22, 0.68, 0.16, 1);
+  --cw-duration: 900ms;
+  --cw-mask-duration: 1150ms;
+}
+
+.cw-motion [data-reveal] {
+  opacity: 0;
+  transition:
+    opacity var(--cw-duration) var(--cw-ease) var(--cw-delay, 0ms),
+    translate var(--cw-duration) var(--cw-ease) var(--cw-delay, 0ms);
+}
+
+/* Importante: el sistema solo toca clip-path en las variantes de máscara.
+   Varias piezas del diseño llevan su propio clip-path (bordes de papel
+   rasgado) y tocarlo fuera de aquí las dejaría con el canto recto. */
+.cw-motion [data-reveal^="mask"] {
+  transition:
+    opacity var(--cw-duration) var(--cw-ease) var(--cw-delay, 0ms),
+    translate var(--cw-duration) var(--cw-ease) var(--cw-delay, 0ms),
+    clip-path var(--cw-mask-duration) var(--cw-ease) var(--cw-delay, 0ms);
+}
+
+/* --- desplazamientos ------------------------------------------------------ */
+
+.cw-motion [data-reveal="up"],
+.cw-motion [data-reveal=""] {
+  translate: 0 1.75rem;
+}
+
+.cw-motion [data-reveal="down"] {
+  translate: 0 -1.15rem;
+}
+
+.cw-motion [data-reveal="left"] {
+  translate: -1.75rem 0;
+}
+
+.cw-motion [data-reveal="right"] {
+  translate: 1.75rem 0;
+}
+
+/* --- máscaras de galería --------------------------------------------------
+   Reservadas para contenedores de imagen que ya recortan su contenido.
+   El clip-path se libera al terminar la transición (motion.js). */
+
+.cw-motion [data-reveal="mask-up"] {
+  clip-path: inset(100% 0 0 0);
+  translate: 0 1rem;
+}
+
+.cw-motion [data-reveal="mask-down"] {
+  clip-path: inset(0 0 100% 0);
+  translate: 0 -0.75rem;
+}
+
+.cw-motion [data-reveal="mask-left"] {
+  clip-path: inset(0 100% 0 0);
+  translate: -1rem 0;
+}
+
+.cw-motion [data-reveal="mask-right"] {
+  clip-path: inset(0 0 0 100%);
+  translate: 1rem 0;
+}
+
+/* --- trazos dibujados ----------------------------------------------------- */
+
+.cw-motion [data-reveal="draw"] {
+  opacity: 1;
+}
+
+.cw-motion [data-reveal="draw"] path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.6s var(--cw-ease) var(--cw-delay, 0ms);
+}
+
+.cw-motion [data-reveal="draw"].is-revealed path {
+  stroke-dashoffset: 0;
+}
+
+/* --- estado final --------------------------------------------------------- */
+
+.cw-motion [data-reveal].is-revealed {
+  opacity: 1;
+  translate: none;
+}
+
+.cw-motion [data-reveal^="mask"].is-revealed {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ==========================================================================
+   ENTRADA PRINCIPAL · respiración lenta de la imagen del hero
+   ========================================================================== */
+
+@keyframes hero-image-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 14% 0);
+  }
+
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes hero-image-drift {
+  from {
+    scale: 1;
+    translate: 0 0;
+  }
+
+  to {
+    scale: 1.045;
+    translate: -1.1% -0.9%;
+  }
+}
+
+.cw-motion .hero img {
+  animation:
+    hero-image-in 1400ms var(--cw-ease) both,
+    hero-image-drift 32s ease-in-out 1400ms infinite alternate;
+}
+
+/* Secuencia del bloque de texto: nada entra a la vez. */
+.hero-copy .eyebrow {
+  animation-delay: 140ms;
+}
+
+.hero-title-line-primary {
+  animation-delay: 260ms;
+}
+
+.hero-title-line-slant {
+  animation-delay: 360ms;
+}
+
+.hero-title-line-small {
+  animation-delay: 470ms;
+}
+
+.hero-title-line-costa {
+  animation-delay: 560ms;
+}
+
+.hero-copy p:not(.eyebrow) {
+  animation-delay: 700ms;
+}
+
+.hero-actions {
+  animation-delay: 830ms;
+}
+
+/* ==========================================================================
+   DETALLES GRÁFICOS · manchas y trazos muy tenues
+   Puramente decorativos, detrás del contenido y sin capturar el puntero.
+   ========================================================================== */
+
+@keyframes cw-pigment-drift {
+  from {
+    translate: 0 0;
+    rotate: -3deg;
+    opacity: 0.5;
+  }
+
+  to {
+    translate: 1.2rem -0.9rem;
+    rotate: 2deg;
+    opacity: 0.78;
+  }
+}
+
+.cw-pigment {
+  position: absolute;
+  z-index: -1;
+  border-radius: 52% 48% 43% 57%;
+  filter: blur(28px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.cw-motion .cw-pigment {
+  animation: cw-pigment-drift 26s ease-in-out infinite alternate;
+}
+
+.category-section {
+  position: relative;
+  isolation: isolate;
+}
+
+.category-section .cw-pigment {
+  top: 2%;
+  right: -3rem;
+  width: min(24vw, 20rem);
+  height: min(18vw, 13rem);
+  background: radial-gradient(circle at 42% 46%, rgba(118, 215, 173, 0.34), transparent 68%);
+}
+
+.social-section {
+  position: relative;
+  isolation: isolate;
+}
+
+.social-section .cw-pigment {
+  bottom: -2rem;
+  left: -4rem;
+  width: min(28vw, 22rem);
+  height: min(20vw, 15rem);
+  background: radial-gradient(circle at 54% 50%, rgba(207, 255, 65, 0.3), transparent 66%);
+  animation-duration: 34s;
+  animation-direction: alternate-reverse;
+}
+
+.newsletter {
+  position: relative;
+  isolation: isolate;
+}
+
+/* La fotografía del taller entra como una tercera columna del bloque:
+   la rejilla pasa de 2 a 3 partes y en móvil se apila encima del texto. */
+/* Solo a partir de 841px: por debajo manda la regla de apilado de la
+   hoja base (@media max-width: 840px), que deja el bloque en una columna. */
+@media (min-width: 841px) {
+  .newsletter {
+    grid-template-columns: clamp(9rem, 15vw, 13rem) minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+}
+
+.newsletter h2 {
+  overflow-wrap: normal;
+}
+
+.newsletter-figure {
+  margin: 0;
+  align-self: end;
+}
+
+.newsletter-figure-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 0.82 / 1;
+  border: 0.4rem solid var(--white);
+  border-radius: 4px;
+  background: #ddd5c9;
+  box-shadow: 0 18px 34px rgba(39, 32, 22, 0.16);
+  clip-path: polygon(2% 3%, 96% 0, 100% 14%, 98% 88%, 90% 100%, 5% 97%, 0 82%, 2% 20%);
+  transform: rotate(-1.6deg);
+}
+
+.newsletter-figure-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 42% 46%;
+  transform: scale(1.02);
+  transition: transform 800ms var(--cw-ease);
+}
+
+.newsletter-figure:hover .newsletter-figure-frame img {
+  transform: scale(1.05);
+}
+
+.newsletter-figure figcaption {
+  margin-top: 0.85rem;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 0.92rem;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .newsletter-figure-frame {
+    aspect-ratio: 1.35 / 1;
+    transform: rotate(-1deg);
+  }
+
+  .newsletter-figure-frame img {
+    object-position: 46% 40%;
+  }
+}
+
+.newsletter .cw-pigment {
+  top: -1.5rem;
+  right: 8%;
+  width: min(20vw, 16rem);
+  height: min(15vw, 11rem);
+  background: radial-gradient(circle at 48% 52%, rgba(217, 111, 85, 0.22), transparent 68%);
+  animation-duration: 29s;
+}
+
+/* ==========================================================================
+   GALERÍA Y OBRAS · respuesta al puntero
+   ========================================================================== */
+
+/* El acercamiento se hace más lento y ligeramente más amplio, con un punto
+   de brillo, para que la obra respire sin deformarse ni virar de color. */
+.shop-artwork-photo img,
+.shop-piece-image img,
+.product-image img {
+  transition:
+    transform 760ms var(--cw-ease),
+    filter 620ms var(--cw-ease);
+}
+
+.shop-artwork-photo:hover img,
+.shop-artwork-photo:focus-visible img,
+.shop-piece-image:hover img,
+.shop-piece-image:focus-visible img,
+.product-card:hover .product-image img,
+.product-card:focus-within .product-image img {
+  filter: saturate(1.04) brightness(1.03);
+  transform: scale(1.035);
+}
+
+/* El marco de papel acompaña el gesto: se separa apenas de la fotografía. */
+.shop-artwork-frame {
+  transition:
+    translate 620ms var(--cw-ease),
+    border-color 620ms var(--cw-ease);
+}
+
+.shop-artwork-piece:hover .shop-artwork-frame,
+.shop-artwork-piece:focus-within .shop-artwork-frame {
+  border-color: rgba(21, 90, 67, 0.7);
+  translate: 0.3rem 0.28rem;
+}
+
+/* Filete de acento que se traza bajo el nombre de la pieza. */
+.shop-artwork-caption h3::after,
+.shop-piece-copy h3::after {
+  display: block;
+  width: 100%;
+  max-width: 7rem;
+  height: 1px;
+  margin-top: 0.5rem;
+  content: "";
+  background: var(--lime);
+  opacity: 0.9;
+  scale: 0 1;
+  transform-origin: left center;
+  transition: scale 620ms var(--cw-ease);
+}
+
+.shop-artwork-piece:hover .shop-artwork-caption h3::after,
+.shop-artwork-piece:focus-within .shop-artwork-caption h3::after,
+.shop-piece:hover .shop-piece-copy h3::after,
+.shop-piece:focus-within .shop-piece-copy h3::after {
+  scale: 1 1;
+}
+
+/* Marco interior que se insinúa al acercarse a la pieza. */
+.shop-piece-image::after {
+  border-color: rgba(255, 253, 249, 0.48);
+  transition: border-color 620ms var(--cw-ease), box-shadow 620ms var(--cw-ease);
+}
+
+.shop-piece:hover .shop-piece-image::after,
+.shop-piece:focus-within .shop-piece-image::after {
+  border-color: rgba(207, 255, 65, 0.62);
+  box-shadow: inset 0 0 0 5px rgba(207, 255, 65, 0.1);
+}
+
+/* La ficha de catálogo se levanta muy poco al pasar el cursor. Se usa
+   `transform` y no `translate` porque esta tarjeta también es un objetivo de
+   revelado, y `translate` lo gobierna la capa de movimiento. */
+.product-card {
+  transition:
+    transform 460ms var(--cw-ease),
+    box-shadow 460ms var(--cw-ease);
+}
+
+.product-card:hover,
+.product-card:focus-within {
+  box-shadow: 0 26px 48px rgba(52, 43, 28, 0.12);
+  transform: translateY(-0.28rem);
+}
+
+/* En pantallas táctiles no hay hover: el acento queda ya visible, para que
+   la información de la pieza no dependa del cursor. */
+@media (hover: none) {
+  .shop-artwork-caption h3::after,
+  .shop-piece-copy h3::after {
+    scale: 1 1;
+    opacity: 0.55;
+  }
+}
+
+/* ==========================================================================
+   BOTONES Y ENLACES · microinteracciones
+   ========================================================================== */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Barrido cálido, muy tenue, que cruza el botón al pasar el cursor. */
+.btn::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(115deg, transparent, rgba(255, 253, 249, 0.16) 46%, transparent 74%);
+  opacity: 0;
+  translate: -100% 0;
+  transition:
+    translate 720ms var(--cw-ease),
+    opacity 320ms ease;
+}
+
+.btn:hover::after,
+.btn:focus-visible::after {
+  opacity: 1;
+  translate: 100% 0;
+}
+
+.btn:active {
+  transform: translateY(1px);
+  transition-duration: 90ms;
+}
+
+/* Flechas y filetes de los enlaces editoriales. */
+.mural-editorial-cta svg,
+.artist-notebook-link svg,
+.shop-piece-link svg,
+.mural-curatorial-note a svg,
+.mural-invitation-copy a svg {
+  transition: translate 460ms var(--cw-ease);
+}
+
+.mural-editorial-cta:hover svg,
+.mural-editorial-cta:focus-visible svg,
+.artist-notebook-link:hover svg,
+.artist-notebook-link:focus-visible svg,
+.shop-piece-link:hover svg,
+.shop-piece-link:focus-visible svg,
+.mural-curatorial-note a:hover svg,
+.mural-curatorial-note a:focus-visible svg,
+.mural-invitation-copy a:hover svg,
+.mural-invitation-copy a:focus-visible svg {
+  translate: 0.32rem 0;
+}
+
+/* Subrayado que crece desde la izquierda en la navegación y el pie. */
+.primary-nav a,
+.site-footer nav a {
+  position: relative;
+}
+
+.primary-nav a::after,
+.site-footer nav a::after {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.28rem;
+  left: 0.7rem;
+  height: 1px;
+  content: "";
+  background: currentColor;
+  opacity: 0.55;
+  scale: 0 1;
+  transform-origin: left center;
+  transition: scale 380ms var(--cw-ease);
+}
+
+.site-footer nav a::after {
+  right: 0;
+  bottom: -0.18rem;
+  left: 0;
+}
+
+.primary-nav a:hover::after,
+.primary-nav a:focus-visible::after,
+.primary-nav a.is-active::after,
+.site-footer nav a:hover::after,
+.site-footer nav a:focus-visible::after {
+  scale: 1 1;
+}
+
+.instagram-link svg,
+.shop-artwork-link span {
+  transition: translate 420ms var(--cw-ease);
+}
+
+.instagram-link:hover svg,
+.instagram-link:focus-visible svg {
+  translate: 0 -0.16rem;
+}
+
+.shop-artwork-link:hover span,
+.shop-artwork-link:focus-visible span {
+  translate: 0.24rem -0.16rem;
+}
+
+/* ==========================================================================
+   PREFERENCIA DE MOVIMIENTO REDUCIDO
+   Sin `cw-motion` no existe ningún estado inicial oculto, así que la página
+   ya es estable. Aquí solo se neutralizan los bucles y las transiciones.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+
+  .hero img,
+  .cw-pigment {
+    animation: none !important;
+  }
+
+  .btn::after,
+  .shop-artwork-frame,
+  .shop-artwork-caption h3::after,
+  .shop-piece-copy h3::after,
+  .shop-piece-image::after,
+  .product-card,
+  .primary-nav a::after,
+  .site-footer nav a::after {
+    transition: none !important;
+  }
+}
+
+/* Los detalles de pigmento se recogen en pantallas pequeñas: quedan dentro
+   del ancho visible y se detienen, para no cargar la GPU en móvil. */
+@media (max-width: 900px) {
+  .cw-pigment {
+    right: auto;
+    left: auto;
+    max-width: 60vw;
+    max-height: 30vw;
+    filter: blur(22px);
+    opacity: 0.4;
+  }
+
+  .category-section .cw-pigment {
+    right: 0;
+  }
+
+  .social-section .cw-pigment,
+  .newsletter .cw-pigment {
+    left: 0;
+  }
+
+  .cw-motion .cw-pigment {
+    animation: none;
+  }
+}
+
+/* Nada de movimiento ambiental fuera de pantalla: sin frames que repintar
+   cuando la sección no se está viendo. */
+.cw-motion .hero.is-offscreen::before,
+.cw-motion .hero.is-offscreen img,
+.cw-motion .cw-pigment.is-offscreen {
+  animation-play-state: paused;
 }
