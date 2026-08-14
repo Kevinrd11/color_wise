@@ -1,20 +1,23 @@
 :root {
-  --paper: #f8f5f2;
-  --cream: #eee9e4;
-  --sand: #d7c3a2;
-  --ink: #171917;
-  --muted: #696861;
-  --line: #ded6ca;
-  --forest: #155a43;
-  --mint: #76d7ad;
-  --turquoise: #1aa88e;
-  --yellow: #c8a45f;
-  --coral: #d96f55;
-  --volcano: #9d3b2f;
-  --white: #fffdf9;
-  --lime: #cfff41;
-  --lime-soft: #ecff9c;
-  --shadow: 0 24px 60px rgba(33, 29, 22, 0.12);
+  --paper: #f3ebdd;
+  --cream: #e9decc;
+  --sand: #d3bc97;
+  --ink: #1e2b21;
+  --muted: #67685c;
+  --line: #d9cbb3;
+  --forest: #2a4a36;
+  --mint: #8fbf9f;
+  --turquoise: #3c7a62;
+  --yellow: #c0a059;
+  --coral: #c4674b;
+  --volcano: #8e3a2c;
+  --white: #fbf5ea;
+  --lime: #c2d962;
+  --lime-soft: #dfe9b4;
+  /* El anillo de foco se adapta al fondo: el lima sobre papel solo daba
+     1.32:1, insuficiente para verse. Cada superficie oscura lo redefine. */
+  --focus-ring: #2a4a36;
+  --shadow: 0 24px 60px rgba(30, 34, 24, 0.12);
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --display: "Bodoni 72", Didot, "Iowan Old Style", "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -36,9 +39,9 @@ body {
   min-width: 320px;
   overflow-x: hidden;
   background:
-    radial-gradient(circle at 18% 0%, rgba(118, 215, 173, 0.22), transparent 28rem),
-    radial-gradient(circle at 92% 10%, rgba(200, 164, 95, 0.13), transparent 24rem),
-    linear-gradient(180deg, var(--paper), #f1ece6 58%, var(--paper));
+    radial-gradient(circle at 18% 0%, rgba(143, 191, 159, 0.22), transparent 28rem),
+    radial-gradient(circle at 92% 10%, rgba(192, 160, 89, 0.13), transparent 24rem),
+    linear-gradient(180deg, var(--paper), #ece2d0 58%, var(--paper));
 }
 
 body,
@@ -64,8 +67,16 @@ button:focus-visible,
 select:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgba(207, 255, 65, 0.88);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 4px;
+}
+
+/* Superficies oscuras: el anillo pasa al crema del logo para seguir viéndose. */
+.hero,
+.artwork-card,
+.category-card,
+.site-footer {
+  --focus-ring: #dfe9b4;
 }
 
 button,
@@ -124,7 +135,7 @@ p {
   gap: 1.5rem;
   min-height: 76px;
   padding: 0.85rem clamp(1rem, 4vw, 3.5rem);
-  border-bottom: 1px solid rgba(23, 25, 23, 0.08);
+  border-bottom: 1px solid rgba(30, 43, 33, 0.08);
   background: rgba(248, 245, 242, 0.9);
   backdrop-filter: blur(18px);
 }
@@ -138,18 +149,46 @@ p {
 
 .brand-logo {
   display: block;
-  width: clamp(126px, 13vw, 158px);
+  width: 48px;
   height: 48px;
-  border-radius: 999px;
+  flex: none;
+  border-radius: 12px;
   object-fit: cover;
-  object-position: center;
-  background: var(--cream);
-  box-shadow: 0 10px 26px rgba(23, 25, 23, 0.08);
+  background: var(--ink);
+  box-shadow: 0 8px 20px rgba(30, 43, 33, 0.16);
+}
+
+.brand-name {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  line-height: 1;
+}
+
+.brand-name strong {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.brand-name small {
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 .footer-logo {
-  width: 180px;
-  height: 62px;
+  display: block;
+  width: clamp(112px, 14vw, 136px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: 0 14px 30px rgba(30, 43, 33, 0.16);
 }
 
 .primary-nav {
@@ -162,7 +201,7 @@ p {
 .primary-nav a,
 .cart-link {
   border-radius: 999px;
-  color: #4f4a40;
+  color: #4c4c41;
   font-size: 0.9rem;
   transition: color 180ms ease, background 180ms ease;
 }
@@ -174,7 +213,7 @@ p {
 .primary-nav a:hover,
 .primary-nav a.is-active {
   color: var(--forest);
-  background: rgba(118, 215, 173, 0.22);
+  background: rgba(143, 191, 159, 0.22);
 }
 
 .cart-link {
@@ -244,7 +283,7 @@ p {
   position: relative;
   min-height: min(820px, 84svh);
   overflow: hidden;
-  background: #11160f;
+  background: #151f16;
   isolation: isolate;
 }
 
@@ -254,8 +293,8 @@ p {
   z-index: 1;
   content: "";
   background:
-    radial-gradient(ellipse at 36% 42%, rgba(207, 255, 65, 0.48), rgba(186, 255, 86, 0.2) 32%, transparent 68%),
-    conic-gradient(from 140deg at 42% 48%, transparent, rgba(118, 215, 173, 0.24), rgba(207, 255, 65, 0.26), transparent 72%);
+    radial-gradient(ellipse at 36% 42%, rgba(194, 217, 98, 0.48), rgba(186, 209, 106, 0.2) 32%, transparent 68%),
+    conic-gradient(from 140deg at 42% 48%, transparent, rgba(143, 191, 159, 0.24), rgba(194, 217, 98, 0.26), transparent 72%);
   border-radius: 48% 52% 44% 56%;
   filter: blur(42px);
   mix-blend-mode: screen;
@@ -271,8 +310,8 @@ p {
   z-index: 1;
   content: "";
   background:
-    linear-gradient(90deg, rgba(5, 13, 8, 0.74), rgba(12, 27, 17, 0.48) 42%, rgba(12, 27, 17, 0.1) 72%),
-    linear-gradient(180deg, rgba(5, 12, 8, 0.14), rgba(5, 12, 8, 0.42));
+    linear-gradient(90deg, rgba(13, 20, 14, 0.74), rgba(12, 27, 17, 0.48) 42%, rgba(12, 27, 17, 0.1) 72%),
+    linear-gradient(180deg, rgba(13, 20, 14, 0.14), rgba(13, 20, 14, 0.42));
   pointer-events: none;
 }
 
@@ -301,8 +340,8 @@ p {
   z-index: -1;
   content: "";
   background:
-    radial-gradient(ellipse at 24% 34%, rgba(207, 255, 65, 0.2), transparent 56%),
-    linear-gradient(120deg, rgba(10, 24, 15, 0.64), rgba(10, 24, 15, 0.08));
+    radial-gradient(ellipse at 24% 34%, rgba(194, 217, 98, 0.2), transparent 56%),
+    linear-gradient(120deg, rgba(18, 28, 19, 0.64), rgba(18, 28, 19, 0.08));
   border-radius: 55% 45% 50% 42%;
   filter: blur(4px);
   opacity: 0.95;
@@ -315,7 +354,7 @@ p {
   width: 1px;
   height: min(78%, 33rem);
   content: "";
-  background: linear-gradient(180deg, rgba(236, 255, 156, 0), rgba(236, 255, 156, 0.72), rgba(255, 253, 249, 0));
+  background: linear-gradient(180deg, rgba(223, 233, 180, 0), rgba(223, 233, 180, 0.72), rgba(255, 253, 249, 0));
   opacity: 0.85;
   transform: skewY(-7deg);
 }
@@ -352,7 +391,7 @@ p {
 .hero-title-line-slant {
   margin-top: -0.04em;
   margin-left: 0.36em;
-  color: #f6fff0;
+  color: #f4f7e9;
   font-style: italic;
   font-weight: 500;
   animation-delay: 90ms;
@@ -391,13 +430,13 @@ p {
 }
 
 .hero-actions .btn-primary {
-  color: #142110;
+  color: #16210f;
   background: var(--lime);
-  box-shadow: 0 18px 34px rgba(153, 219, 45, 0.22);
+  box-shadow: 0 18px 34px rgba(150, 176, 74, 0.22);
 }
 
 .hero-actions .btn-primary:hover {
-  background: #e3ff72;
+  background: #d3e48c;
 }
 
 .hero-actions .btn-secondary {
@@ -434,15 +473,15 @@ p {
 .btn-primary {
   color: var(--white);
   background: var(--forest);
-  box-shadow: 0 14px 24px rgba(21, 90, 67, 0.18);
+  box-shadow: 0 14px 24px rgba(42, 74, 54, 0.18);
 }
 
 .btn-primary:hover {
-  background: #0f3f2e;
+  background: #1e3527;
 }
 
 .btn-secondary {
-  border: 1px solid rgba(21, 90, 67, 0.22);
+  border: 1px solid rgba(42, 74, 54, 0.22);
   color: var(--forest);
   background: rgba(255, 253, 249, 0.84);
 }
@@ -496,7 +535,7 @@ p {
   color: var(--forest);
   font-weight: 800;
   text-decoration: underline;
-  text-decoration-color: rgba(118, 215, 173, 0.55);
+  text-decoration-color: rgba(143, 191, 159, 0.55);
   text-underline-offset: 0.25rem;
 }
 
@@ -509,10 +548,10 @@ p {
 .product-card {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(23, 25, 23, 0.1);
+  border: 1px solid rgba(30, 43, 33, 0.1);
   border-radius: 8px;
   background: var(--white);
-  box-shadow: 0 18px 36px rgba(52, 43, 28, 0.06);
+  box-shadow: 0 18px 36px rgba(44, 42, 28, 0.06);
 }
 
 .product-image {
@@ -592,7 +631,7 @@ p {
   overflow: hidden;
   border-radius: 8px;
   background: var(--ink);
-  box-shadow: 0 20px 44px rgba(52, 43, 28, 0.12);
+  box-shadow: 0 20px 44px rgba(44, 42, 28, 0.12);
 }
 
 .artwork-photo {
@@ -609,8 +648,8 @@ p {
   z-index: 1;
   content: "";
   background:
-    linear-gradient(180deg, rgba(16, 24, 18, 0.02) 18%, rgba(12, 23, 17, 0.78) 100%),
-    linear-gradient(90deg, rgba(12, 23, 17, 0.38), transparent 56%);
+    linear-gradient(180deg, rgba(24, 34, 25, 0.02) 18%, rgba(21, 31, 22, 0.78) 100%),
+    linear-gradient(90deg, rgba(21, 31, 22, 0.38), transparent 56%);
 }
 
 .artwork-photo img,
@@ -634,7 +673,7 @@ p {
   border-radius: 999px;
   padding: 0.42rem 0.7rem;
   color: var(--white);
-  background: rgba(21, 90, 67, 0.92);
+  background: rgba(42, 74, 54, 0.92);
   font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.08em;
@@ -712,7 +751,7 @@ p {
   inset: 0;
   z-index: 1;
   content: "";
-  background: linear-gradient(180deg, rgba(12, 23, 17, 0.04) 20%, rgba(12, 23, 17, 0.82) 100%);
+  background: linear-gradient(180deg, rgba(21, 31, 22, 0.04) 20%, rgba(21, 31, 22, 0.82) 100%);
 }
 
 .mural-card img {
@@ -795,7 +834,7 @@ p {
   font-size: 6.25rem;
   font-weight: 700;
   line-height: 0.86;
-  text-shadow: 0 14px 34px rgba(33, 29, 22, 0.08);
+  text-shadow: 0 14px 34px rgba(30, 34, 24, 0.08);
 }
 
 .category-section .section-heading h2::after {
@@ -805,7 +844,7 @@ p {
   width: 62%;
   height: 0.12em;
   content: "";
-  background: linear-gradient(90deg, transparent, rgba(207, 255, 65, 0.88), rgba(118, 215, 173, 0.34));
+  background: linear-gradient(90deg, transparent, rgba(194, 217, 98, 0.88), rgba(143, 191, 159, 0.34));
   border-radius: 999px;
   filter: blur(0.5px);
 }
@@ -846,7 +885,7 @@ p {
   width: min(34vw, 340px);
   height: min(34vw, 340px);
   content: "";
-  background: radial-gradient(circle, rgba(207, 255, 65, 0.18), rgba(118, 215, 173, 0.08) 44%, transparent 68%);
+  background: radial-gradient(circle, rgba(194, 217, 98, 0.18), rgba(143, 191, 159, 0.08) 44%, transparent 68%);
   filter: blur(22px);
   pointer-events: none;
 }
@@ -859,7 +898,7 @@ p {
   width: min(18vw, 180px);
   height: 1px;
   content: "";
-  background: linear-gradient(90deg, transparent, rgba(21, 90, 67, 0.42), transparent);
+  background: linear-gradient(90deg, transparent, rgba(42, 74, 54, 0.42), transparent);
   transform: rotate(-8deg);
   pointer-events: none;
 }
@@ -922,8 +961,8 @@ p {
   z-index: 1;
   content: "";
   background:
-    linear-gradient(180deg, rgba(12, 23, 17, 0) 24%, rgba(12, 23, 17, 0.5) 100%),
-    linear-gradient(90deg, rgba(12, 23, 17, 0.28), transparent 62%);
+    linear-gradient(180deg, rgba(21, 31, 22, 0) 24%, rgba(21, 31, 22, 0.5) 100%),
+    linear-gradient(90deg, rgba(21, 31, 22, 0.28), transparent 62%);
 }
 
 .category-card img {
@@ -955,7 +994,7 @@ p {
   right: 1.05rem;
   width: 34px;
   height: 34px;
-  border: 1px solid rgba(207, 255, 65, 0.58);
+  border: 1px solid rgba(194, 217, 98, 0.58);
   border-radius: 50%;
 }
 
@@ -1053,7 +1092,7 @@ p {
 
 .category-card:hover::before,
 .category-card:focus-visible::before {
-  border-color: rgba(207, 255, 65, 0.62);
+  border-color: rgba(194, 217, 98, 0.62);
   transform: scale(1);
 }
 
@@ -1083,8 +1122,8 @@ p {
   width: 100%;
   overflow: clip;
   padding: clamp(4.75rem, 8vw, 7rem) max(1rem, calc((100vw - 1240px) / 2));
-  border-block: 1px solid rgba(23, 25, 23, 0.12);
-  background-color: #f2efe9;
+  border-block: 1px solid rgba(30, 43, 33, 0.12);
+  background-color: #efe6d6;
   isolation: isolate;
 }
 
@@ -1106,7 +1145,7 @@ p {
   width: clamp(12rem, 29vw, 31rem);
   height: clamp(1.5rem, 3.3vw, 3.1rem);
   content: "";
-  background: #d6ff3f;
+  background: #c8de68;
   clip-path: polygon(0 42%, 12% 20%, 29% 34%, 47% 10%, 66% 27%, 83% 7%, 100% 31%, 98% 67%, 79% 52%, 61% 82%, 36% 61%, 16% 88%, 2% 70%);
   opacity: 0.78;
   transform: rotate(-3deg);
@@ -1119,8 +1158,8 @@ p {
   max-width: 1240px;
   margin: 0 auto clamp(2.5rem, 5vw, 4.5rem);
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(21, 90, 67, 0.3);
-  color: #285747;
+  border-bottom: 1px solid rgba(42, 74, 54, 0.3);
+  color: #2f4c39;
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -1141,7 +1180,7 @@ p {
   z-index: 6;
   width: min(66%, 49rem);
   margin: 0;
-  color: #123d30;
+  color: #1e3125;
   font-family: "Fraunces", Georgia, serif;
   font-size: clamp(4rem, 8.3vw, 7.8rem);
   font-weight: 650;
@@ -1164,7 +1203,7 @@ p {
 .mural-title-accent {
   margin-top: 0.05em;
   margin-left: 0.28em;
-  color: #c95135;
+  color: #b85838;
   font-style: italic;
   font-variation-settings: "SOFT" 80, "WONK" 1;
   font-weight: 500;
@@ -1174,7 +1213,7 @@ p {
 .mural-title-end {
   margin-top: 0.1em;
   margin-left: 1.42em;
-  color: #173e33;
+  color: #233829;
   font-size: 0.8em;
 }
 
@@ -1193,9 +1232,9 @@ p {
   position: absolute;
   inset: -1.25rem 1.2rem 1.5rem -1.3rem;
   z-index: -1;
-  background: #fffaf1;
+  background: #fbf5ea;
   clip-path: polygon(4% 6%, 96% 2%, 100% 91%, 92% 98%, 7% 96%, 1% 87%, 2% 15%);
-  box-shadow: 0 28px 70px rgba(39, 32, 22, 0.14);
+  box-shadow: 0 28px 70px rgba(34, 32, 22, 0.14);
   transform: rotate(-2.3deg);
 }
 
@@ -1205,7 +1244,7 @@ p {
   overflow: hidden;
   background: #d6d0c7;
   clip-path: polygon(2% 5%, 18% 1%, 44% 3%, 67% 0, 97% 5%, 100% 27%, 98% 61%, 100% 94%, 76% 98%, 51% 96%, 28% 100%, 3% 95%, 0 70%, 2% 42%, 0 18%);
-  filter: drop-shadow(0 22px 32px rgba(33, 29, 22, 0.14));
+  filter: drop-shadow(0 22px 32px rgba(30, 34, 24, 0.14));
 }
 
 .mural-artwork-main::after {
@@ -1252,8 +1291,8 @@ p {
   position: absolute;
   z-index: 4;
   overflow: hidden;
-  background: #173e33;
-  box-shadow: 0 22px 42px rgba(33, 29, 22, 0.2);
+  background: #233829;
+  box-shadow: 0 22px 42px rgba(30, 34, 24, 0.2);
   transition: transform 650ms cubic-bezier(0.2, 0.72, 0.17, 1);
 }
 
@@ -1305,8 +1344,8 @@ p {
   width: clamp(17.5rem, 28vw, 21rem);
   padding: 1.55rem 1.65rem 1.4rem;
   color: #1d312a;
-  background: #fffaf0;
-  box-shadow: 0 20px 46px rgba(33, 29, 22, 0.16);
+  background: #fbf5ea;
+  box-shadow: 0 20px 46px rgba(30, 34, 24, 0.16);
   clip-path: polygon(2% 3%, 98% 0, 100% 91%, 95% 98%, 4% 96%, 0 84%);
   transform: rotate(-1.75deg);
 }
@@ -1325,7 +1364,7 @@ p {
 .mural-note-label {
   display: block;
   margin-bottom: 1.1rem;
-  color: #b7442c;
+  color: #a8442c;
   font-size: 0.69rem;
   font-weight: 900;
   letter-spacing: 0.11em;
@@ -1355,7 +1394,7 @@ p {
   min-height: 48px;
   align-items: center;
   gap: 0.75rem;
-  color: #123d30;
+  color: #1e3125;
   font-size: 0.9rem;
   font-weight: 900;
 }
@@ -1368,7 +1407,7 @@ p {
   height: 0.42rem;
   z-index: -1;
   content: "";
-  background: #d6ff3f;
+  background: #c8de68;
   clip-path: polygon(0 42%, 18% 18%, 36% 34%, 58% 10%, 79% 30%, 100% 7%, 98% 74%, 72% 62%, 51% 88%, 27% 66%, 3% 92%);
   transform-origin: left center;
   transition: transform 360ms ease, background-color 360ms ease;
@@ -1377,7 +1416,7 @@ p {
 .mural-editorial-cta svg {
   width: 2.65rem;
   fill: none;
-  stroke: #c95135;
+  stroke: #b85838;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.6;
@@ -1386,7 +1425,7 @@ p {
 
 .mural-editorial-cta:hover::after,
 .mural-editorial-cta:focus-visible::after {
-  background: #f4a88d;
+  background: #e0a98d;
   transform: scaleX(0.78) rotate(-1deg);
 }
 
@@ -1402,7 +1441,7 @@ p {
   z-index: 1;
   width: min(27%, 18rem);
   fill: none;
-  stroke: rgba(21, 90, 67, 0.55);
+  stroke: rgba(42, 74, 54, 0.55);
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.3;
@@ -1437,8 +1476,8 @@ p {
   width: 100%;
   overflow: clip;
   padding: clamp(4.5rem, 8vw, 7rem) max(1rem, calc((100vw - 1240px) / 2));
-  border-bottom: 1px solid rgba(23, 25, 23, 0.1);
-  background-color: #f2efe9;
+  border-bottom: 1px solid rgba(30, 43, 33, 0.1);
+  background-color: #efe6d6;
   isolation: isolate;
 }
 
@@ -1460,7 +1499,7 @@ p {
   width: min(30vw, 28rem);
   height: 4.5rem;
   content: "";
-  border-top: 1px solid rgba(21, 90, 67, 0.19);
+  border-top: 1px solid rgba(42, 74, 54, 0.19);
   border-radius: 50%;
   transform: rotate(-8deg);
 }
@@ -1472,8 +1511,8 @@ p {
   max-width: 1240px;
   margin: 0 auto clamp(2.1rem, 4vw, 3.4rem);
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(21, 90, 67, 0.3);
-  color: #285747;
+  border-bottom: 1px solid rgba(42, 74, 54, 0.3);
+  color: #2f4c39;
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -1494,7 +1533,7 @@ p {
   z-index: 7;
   width: 69%;
   margin: 0;
-  color: #123d30;
+  color: #1e3125;
   font-family: "Fraunces", Georgia, serif;
   line-height: 0.86;
   overflow-wrap: normal;
@@ -1509,14 +1548,14 @@ p {
 
 .artist-title-intro {
   margin-left: 18%;
-  color: #155a43;
+  color: #2a4a36;
   font-size: clamp(2.7rem, 5.1vw, 4.9rem);
   font-weight: 500;
 }
 
 .artist-title-landscapes {
   margin-top: -0.02em;
-  color: #173e33;
+  color: #233829;
   font-size: clamp(4.45rem, 8.2vw, 7.6rem);
   font-weight: 650;
   letter-spacing: -0.045em;
@@ -1525,7 +1564,7 @@ p {
 .artist-title-memory {
   margin-top: 0.18em;
   margin-left: 30%;
-  color: #c95135;
+  color: #b85838;
   font-size: clamp(2.35rem, 4.3vw, 4.2rem);
   font-style: italic;
   font-weight: 500;
@@ -1548,8 +1587,8 @@ p {
   position: absolute;
   inset: -1.2rem -1rem -1.8rem -1.25rem;
   z-index: -1;
-  background: #fffaf0;
-  box-shadow: 0 28px 64px rgba(39, 32, 22, 0.14);
+  background: #fbf5ea;
+  box-shadow: 0 28px 64px rgba(34, 32, 22, 0.14);
   clip-path: polygon(3% 2%, 97% 0, 100% 18%, 98% 43%, 100% 67%, 96% 98%, 73% 96%, 48% 100%, 22% 97%, 0 100%, 2% 74%, 0 51%, 3% 26%);
   transform: rotate(2.1deg);
 }
@@ -1571,7 +1610,7 @@ p {
   position: relative;
   aspect-ratio: 0.64 / 1;
   overflow: hidden;
-  background: #d9d2c7;
+  background: #d8ccb6;
   clip-path: polygon(3% 1%, 27% 0, 52% 2%, 77% 0, 98% 3%, 100% 23%, 98% 49%, 100% 76%, 97% 99%, 72% 97%, 47% 100%, 24% 98%, 1% 100%, 2% 74%, 0 51%, 2% 25%);
 }
 
@@ -1596,7 +1635,7 @@ p {
 .artist-portrait figcaption {
   width: fit-content;
   margin: 1rem 0 0 0.35rem;
-  color: #49695e;
+  color: #4a5f4c;
   font-family: "Fraunces", Georgia, serif;
   font-size: 0.82rem;
   font-style: italic;
@@ -1623,9 +1662,9 @@ p {
   width: clamp(10.5rem, 16vw, 13.5rem);
   aspect-ratio: 1.05 / 1;
   overflow: hidden;
-  border: 0.48rem solid #fffaf0;
-  background: #173e33;
-  box-shadow: 0 18px 36px rgba(39, 32, 22, 0.17);
+  border: 0.48rem solid #fbf5ea;
+  background: #233829;
+  box-shadow: 0 18px 36px rgba(34, 32, 22, 0.17);
   clip-path: polygon(3% 4%, 95% 0, 100% 15%, 97% 91%, 86% 100%, 6% 96%, 0 80%, 3% 22%);
   transform: rotate(4deg);
   transition: transform 600ms cubic-bezier(0.2, 0.72, 0.17, 1);
@@ -1651,7 +1690,7 @@ p {
 .artist-process-detail p {
   width: 9rem;
   margin: 0.9rem 0 0 2rem;
-  color: #a8412e;
+  color: #9c4130;
   font-family: "Fraunces", Georgia, serif;
   font-size: 0.88rem;
   font-style: italic;
@@ -1666,7 +1705,7 @@ p {
   z-index: -1;
   width: 10.5rem;
   fill: none;
-  stroke: rgba(21, 90, 67, 0.62);
+  stroke: rgba(42, 74, 54, 0.62);
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.25;
@@ -1686,7 +1725,7 @@ p {
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 1.15rem;
-  color: #b7442c;
+  color: #a8442c;
   font-size: 0.68rem;
   font-weight: 900;
   letter-spacing: 0.12em;
@@ -1701,7 +1740,7 @@ p {
 }
 
 .artist-copy-fragment {
-  color: #263c34;
+  color: #25352a;
   font-family: "Fraunces", Georgia, serif;
   font-size: clamp(1.05rem, 1.65vw, 1.27rem);
   line-height: 1.5;
@@ -1714,7 +1753,7 @@ p {
 .artist-copy-fragment-first strong {
   position: relative;
   z-index: 0;
-  color: #155a43;
+  color: #2a4a36;
   font-style: italic;
   font-weight: 650;
   white-space: normal;
@@ -1728,7 +1767,7 @@ p {
   z-index: -1;
   height: 0.42em;
   content: "";
-  background: rgba(207, 255, 65, 0.72);
+  background: rgba(194, 217, 98, 0.72);
   clip-path: polygon(0 39%, 15% 16%, 31% 32%, 49% 8%, 67% 27%, 84% 12%, 100% 33%, 98% 79%, 76% 62%, 55% 89%, 32% 68%, 4% 91%);
   transform-origin: left center;
 }
@@ -1737,7 +1776,7 @@ p {
   width: 88%;
   margin: 0 0 0 auto;
   padding-left: 1rem;
-  border-left: 1px solid rgba(21, 90, 67, 0.3);
+  border-left: 1px solid rgba(42, 74, 54, 0.3);
   font-size: clamp(0.98rem, 1.45vw, 1.13rem);
 }
 
@@ -1750,9 +1789,9 @@ p {
   padding: 0.65rem 1.25rem 0.8rem;
   border: 0;
   border-radius: 0;
-  color: #c95135;
+  color: #b85838;
   background: rgba(255, 250, 240, 0.88);
-  box-shadow: 0 14px 32px rgba(52, 43, 28, 0.06);
+  box-shadow: 0 14px 32px rgba(44, 42, 28, 0.06);
   clip-path: polygon(1% 5%, 98% 0, 100% 78%, 95% 94%, 63% 90%, 31% 100%, 2% 92%, 0 38%);
   font-family: "Fraunces", Georgia, serif;
   font-size: clamp(1.8rem, 3vw, 2.85rem);
@@ -1783,7 +1822,7 @@ p {
   min-height: 48px;
   align-items: center;
   gap: 0.85rem;
-  color: #123d30;
+  color: #1e3125;
   font-size: 0.92rem;
   font-weight: 900;
 }
@@ -1796,7 +1835,7 @@ p {
   z-index: -1;
   height: 0.42rem;
   content: "";
-  background: #d6ff3f;
+  background: #c8de68;
   clip-path: polygon(0 42%, 18% 18%, 36% 34%, 58% 10%, 79% 30%, 100% 7%, 98% 74%, 72% 62%, 51% 88%, 27% 66%, 3% 92%);
   transform: scaleX(0.78) rotate(-1deg);
   transform-origin: left center;
@@ -1806,7 +1845,7 @@ p {
 .artist-notebook-link svg {
   width: 3rem;
   fill: none;
-  stroke: #c95135;
+  stroke: #b85838;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.5;
@@ -1815,7 +1854,7 @@ p {
 
 .artist-notebook-link:hover::after,
 .artist-notebook-link:focus-visible::after {
-  background: #f4a88d;
+  background: #e0a98d;
   transform: scaleX(1) rotate(0deg);
 }
 
@@ -1831,7 +1870,7 @@ p {
   display: flex;
   gap: 1.25rem;
   margin: 0;
-  color: rgba(21, 90, 67, 0.65);
+  color: rgba(42, 74, 54, 0.65);
   font-size: 0.63rem;
   font-weight: 800;
   letter-spacing: 0.13em;
@@ -1853,7 +1892,7 @@ p {
   z-index: 2;
   width: clamp(17rem, 35vw, 29rem);
   height: clamp(2.2rem, 5vw, 4rem);
-  background: rgba(240, 113, 79, 0.17);
+  background: rgba(214, 111, 79, 0.17);
   clip-path: polygon(0 44%, 12% 24%, 28% 37%, 43% 15%, 59% 31%, 75% 11%, 91% 30%, 100% 18%, 97% 68%, 81% 59%, 65% 83%, 48% 66%, 30% 88%, 14% 69%, 2% 82%);
   transform: rotate(-4deg);
 }
@@ -1875,8 +1914,8 @@ p {
   width: 100%;
   overflow: clip;
   padding: clamp(5rem, 9vw, 8.5rem) max(1rem, calc((100vw - 1240px) / 2)) clamp(5.5rem, 10vw, 9rem);
-  border-bottom: 1px solid rgba(23, 25, 23, 0.1);
-  background-color: #f2efe9;
+  border-bottom: 1px solid rgba(30, 43, 33, 0.1);
+  background-color: #efe6d6;
   isolation: isolate;
 }
 
@@ -1898,7 +1937,7 @@ p {
   width: min(31vw, 29rem);
   height: 8.5rem;
   content: "";
-  background: rgba(200, 164, 95, 0.11);
+  background: rgba(192, 160, 89, 0.11);
   clip-path: polygon(2% 49%, 13% 21%, 31% 32%, 46% 8%, 63% 28%, 82% 11%, 98% 32%, 93% 72%, 74% 61%, 57% 91%, 37% 71%, 18% 88%, 0 69%);
   transform: rotate(-7deg);
 }
@@ -1926,7 +1965,7 @@ p {
   position: relative;
   min-height: clamp(18rem, 27vw, 21.5rem);
   padding-top: 2.2rem;
-  border-top: 1px solid rgba(21, 90, 67, 0.32);
+  border-top: 1px solid rgba(42, 74, 54, 0.32);
 }
 
 .process-kicker {
@@ -1934,7 +1973,7 @@ p {
   top: 0;
   left: 0;
   margin: 0;
-  color: #b7442c;
+  color: #a8442c;
   font-size: 0.66rem;
   font-weight: 850;
   letter-spacing: 0.16em;
@@ -1944,7 +1983,7 @@ p {
 
 .process-kicker span {
   padding-inline: 0.4rem;
-  color: rgba(21, 90, 67, 0.6);
+  color: rgba(42, 74, 54, 0.6);
 }
 
 .process-title {
@@ -1952,7 +1991,7 @@ p {
   z-index: 2;
   width: min(72%, 49rem);
   margin: 0;
-  color: #123d30;
+  color: #1e3125;
   font-family: "Fraunces", Georgia, serif;
   font-size: clamp(3.7rem, 7.6vw, 7.1rem);
   font-weight: 650;
@@ -1968,14 +2007,14 @@ p {
 }
 
 .process-title-landscape {
-  color: #155a43;
+  color: #2a4a36;
   font-size: 0.82em;
 }
 
 .process-title-born {
   margin-top: 0.02em;
   margin-left: 1.35em;
-  color: #c95135;
+  color: #b85838;
   font-size: 1.07em;
   font-style: italic;
   font-variation-settings: "SOFT" 80, "WONK" 1;
@@ -1986,7 +2025,7 @@ p {
 .process-title-piece {
   margin-top: 0.04em;
   margin-left: 2.72em;
-  color: #173e33;
+  color: #233829;
   font-size: 0.72em;
   font-weight: 650;
 }
@@ -1999,14 +2038,14 @@ p {
   width: clamp(13rem, 32vw, 25rem);
   overflow: visible;
   fill: none;
-  stroke: #cfff41;
+  stroke: #c2d962;
   stroke-linecap: round;
   stroke-width: 15;
   transform: rotate(-2deg);
 }
 
 .process-title-stroke path:last-child {
-  stroke: rgba(207, 255, 65, 0.54);
+  stroke: rgba(194, 217, 98, 0.54);
   stroke-width: 5;
 }
 
@@ -2018,7 +2057,7 @@ p {
   margin: 0;
   padding-left: 1.1rem;
   border-left: 1px solid rgba(183, 68, 44, 0.38);
-  color: #49695e;
+  color: #4a5f4c;
   font-family: "Fraunces", Georgia, serif;
   font-size: clamp(0.88rem, 1.35vw, 1.04rem);
   font-style: italic;
@@ -2055,7 +2094,7 @@ p {
 }
 
 .process-route-line {
-  stroke: #155a43;
+  stroke: #2a4a36;
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
   stroke-linecap: round;
@@ -2064,7 +2103,7 @@ p {
 }
 
 .process-route-pencil {
-  stroke: rgba(21, 90, 67, 0.52);
+  stroke: rgba(42, 74, 54, 0.52);
   stroke-linecap: round;
   stroke-width: 1.4;
 }
@@ -2106,7 +2145,7 @@ p {
   top: -0.42em;
   left: -0.18em;
   z-index: -1;
-  color: rgba(21, 90, 67, 0.105);
+  color: rgba(42, 74, 54, 0.105);
   font-family: "Fraunces", Georgia, serif;
   font-size: clamp(6rem, 11vw, 9.5rem);
   font-style: italic;
@@ -2124,7 +2163,7 @@ p {
 }
 
 .process-stage-create .process-number {
-  color: rgba(200, 164, 95, 0.2);
+  color: rgba(192, 160, 89, 0.2);
 }
 
 .process-copy {
@@ -2143,7 +2182,7 @@ p {
   align-items: center;
   gap: 0.65rem;
   margin-bottom: 0.65rem;
-  color: #a8412e;
+  color: #9c4130;
   font-size: 0.61rem;
   font-weight: 850;
   letter-spacing: 0.14em;
@@ -2159,7 +2198,7 @@ p {
 
 .process-stage h3 {
   margin: 0 0 0.9rem;
-  color: #173e33;
+  color: #233829;
   font-family: "Fraunces", Georgia, serif;
   font-size: clamp(2.65rem, 4.4vw, 4.1rem);
   font-weight: 650;
@@ -2170,7 +2209,7 @@ p {
 }
 
 .process-stage-transform h3 {
-  color: #b7442c;
+  color: #a8442c;
   font-style: italic;
   font-weight: 500;
 }
@@ -2178,7 +2217,7 @@ p {
 .process-stage p {
   max-width: 31ch;
   margin: 0 0 0.85rem;
-  color: #263c34;
+  color: #25352a;
   font-size: clamp(0.92rem, 1.25vw, 1.04rem);
   line-height: 1.6;
 }
@@ -2186,7 +2225,7 @@ p {
 .process-stage p strong {
   position: relative;
   z-index: 0;
-  color: #a8412e;
+  color: #9c4130;
   font-weight: 800;
 }
 
@@ -2198,7 +2237,7 @@ p {
   z-index: -1;
   height: 0.42em;
   content: "";
-  background: rgba(207, 255, 65, 0.72);
+  background: rgba(194, 217, 98, 0.72);
   clip-path: polygon(0 35%, 20% 12%, 42% 31%, 62% 7%, 82% 28%, 100% 17%, 97% 80%, 74% 64%, 49% 91%, 24% 68%, 2% 88%);
   transform-origin: left center;
 }
@@ -2206,7 +2245,7 @@ p {
 .process-stage em {
   display: block;
   width: fit-content;
-  color: #49695e;
+  color: #4a5f4c;
   font-family: "Fraunces", Georgia, serif;
   font-size: clamp(0.8rem, 1.15vw, 0.94rem);
   line-height: 1.35;
@@ -2214,7 +2253,7 @@ p {
 }
 
 .process-stage-create em {
-  color: #a8412e;
+  color: #9c4130;
 }
 
 .process-detail {
@@ -2236,13 +2275,13 @@ p {
 
 .process-detail-fine,
 .process-detail-sun {
-  stroke: rgba(21, 90, 67, 0.68);
+  stroke: rgba(42, 74, 54, 0.68);
   stroke-width: 1.5;
 }
 
 .process-detail-leaf {
-  fill: rgba(207, 255, 65, 0.24);
-  stroke: #155a43;
+  fill: rgba(194, 217, 98, 0.24);
+  stroke: #2a4a36;
   stroke-width: 1.7;
 }
 
@@ -2263,7 +2302,7 @@ p {
 }
 
 .process-detail-brush-lime {
-  stroke: rgba(207, 255, 65, 0.8);
+  stroke: rgba(194, 217, 98, 0.8);
   stroke-width: 9;
 }
 
@@ -2276,23 +2315,23 @@ p {
 
 .process-detail-frame,
 .process-detail-frame-inner {
-  stroke: #155a43;
+  stroke: #2a4a36;
   stroke-width: 1.7;
 }
 
 .process-detail-frame-inner {
-  stroke: rgba(200, 164, 95, 0.92);
+  stroke: rgba(192, 160, 89, 0.92);
   stroke-width: 4;
 }
 
 .process-detail-signature {
-  stroke: #c95135;
+  stroke: #b85838;
   stroke-width: 2;
 }
 
 .process-detail-tag {
-  fill: rgba(207, 255, 65, 0.23);
-  stroke: rgba(21, 90, 67, 0.75);
+  fill: rgba(194, 217, 98, 0.23);
+  stroke: rgba(42, 74, 54, 0.75);
   stroke-width: 1.5;
 }
 
@@ -2617,7 +2656,7 @@ p {
 
 /* Mural exhibition — “El muro como lienzo” */
 #view-murales {
-  background: #f2ede5;
+  background: #efe5d5;
 }
 
 #view-murales .mural-exhibition {
@@ -2626,9 +2665,9 @@ p {
   overflow: clip;
   color: var(--ink);
   background:
-    radial-gradient(circle at 82% 8%, rgba(200, 164, 95, 0.12), transparent 24rem),
-    linear-gradient(102deg, transparent 0 18%, rgba(21, 90, 67, 0.025) 18.1% 18.2%, transparent 18.3% 100%),
-    #f2ede5;
+    radial-gradient(circle at 82% 8%, rgba(192, 160, 89, 0.12), transparent 24rem),
+    linear-gradient(102deg, transparent 0 18%, rgba(42, 74, 54, 0.025) 18.1% 18.2%, transparent 18.3% 100%),
+    #efe5d5;
 }
 
 #view-murales .mural-exhibition::before {
@@ -2659,8 +2698,8 @@ p {
   justify-content: space-between;
   gap: 2rem;
   padding: 0.75rem 0;
-  border-top: 1px solid rgba(21, 90, 67, 0.44);
-  border-bottom: 1px solid rgba(21, 90, 67, 0.18);
+  border-top: 1px solid rgba(42, 74, 54, 0.44);
+  border-bottom: 1px solid rgba(42, 74, 54, 0.18);
   color: var(--forest);
   font-family: var(--sans);
   font-size: 0.66rem;
@@ -2783,7 +2822,7 @@ p {
   margin: 0 0 1.2rem 1.5rem;
   padding: 1.5rem 0 0 1.4rem;
   border-top: 1px solid var(--yellow);
-  border-left: 1px solid rgba(21, 90, 67, 0.34);
+  border-left: 1px solid rgba(42, 74, 54, 0.34);
 }
 
 #view-murales .mural-note-register {
@@ -2793,7 +2832,7 @@ p {
   width: 9px;
   height: 9px;
   border: 1px solid var(--volcano);
-  background: #f2ede5;
+  background: #efe5d5;
 }
 
 #view-murales .mural-curatorial-note > p {
@@ -2868,7 +2907,7 @@ p {
   bottom: 1rem;
   width: min(45rem, 58vw);
   fill: none;
-  stroke: rgba(21, 90, 67, 0.26);
+  stroke: rgba(42, 74, 54, 0.26);
   stroke-width: 1;
 }
 
@@ -2889,8 +2928,8 @@ p {
 #view-murales .mural-plate-image {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(21, 90, 67, 0.26);
-  background: #e7e0d6;
+  border: 1px solid rgba(42, 74, 54, 0.26);
+  background: #e6dac6;
 }
 
 #view-murales .mural-plate-image img {
@@ -2946,7 +2985,7 @@ p {
   grid-template-columns: 2.6rem minmax(0, 1fr);
   gap: 0.9rem;
   padding-top: 1rem;
-  border-top: 1px solid rgba(21, 90, 67, 0.28);
+  border-top: 1px solid rgba(42, 74, 54, 0.28);
 }
 
 #view-murales .mural-catalog-number {
@@ -3062,7 +3101,7 @@ p {
   width: 1px;
   height: 8rem;
   content: "";
-  background: rgba(21, 90, 67, 0.4);
+  background: rgba(42, 74, 54, 0.4);
   transform: rotate(38deg);
   transform-origin: bottom;
 }
@@ -3077,7 +3116,7 @@ p {
 #view-murales .mural-detail-study > div {
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  border: 1px solid rgba(157, 59, 47, 0.48);
+  border: 1px solid rgba(142, 58, 44, 0.48);
 }
 
 #view-murales .mural-detail-study img {
@@ -3116,7 +3155,7 @@ p {
   width: min(22rem, 40vw);
   height: 1px;
   content: "";
-  background: rgba(21, 90, 67, 0.32);
+  background: rgba(42, 74, 54, 0.32);
   transform: rotate(-8deg);
   transform-origin: right;
 }
@@ -3190,7 +3229,7 @@ p {
   margin-bottom: clamp(5rem, 9vw, 9rem);
   padding: clamp(3rem, 7vw, 6.5rem) 0 clamp(4rem, 8vw, 7rem);
   border-top: 1px solid var(--forest);
-  border-bottom: 1px solid rgba(21, 90, 67, 0.3);
+  border-bottom: 1px solid rgba(42, 74, 54, 0.3);
 }
 
 #view-murales .mural-invitation-number,
@@ -3588,10 +3627,10 @@ blockquote,
 .checkout-summary,
 .cart-summary,
 .filters {
-  border: 1px solid rgba(23, 25, 23, 0.1);
+  border: 1px solid rgba(30, 43, 33, 0.1);
   border-radius: 8px;
   background: rgba(255, 253, 248, 0.78);
-  box-shadow: 0 16px 34px rgba(52, 43, 28, 0.05);
+  box-shadow: 0 16px 34px rgba(44, 42, 28, 0.05);
 }
 
 .custom-steps article {
@@ -3647,9 +3686,9 @@ blockquote,
   border-radius: 16px;
   color: var(--white);
   background:
-    radial-gradient(circle at 32% 104%, #f7c96a 0 18%, transparent 34%),
+    radial-gradient(circle at 32% 104%, #e5bd6b 0 18%, transparent 34%),
     radial-gradient(circle at 80% 8%, #8b5cf6 0 22%, transparent 38%),
-    linear-gradient(135deg, #f35b57, #c13584 48%, #405de6);
+    linear-gradient(135deg, #d9604f, #c13584 48%, #405de6);
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -3657,7 +3696,7 @@ blockquote,
 
 .instagram-link span {
   text-decoration: underline;
-  text-decoration-color: rgba(118, 215, 173, 0.55);
+  text-decoration-color: rgba(143, 191, 159, 0.55);
   text-underline-offset: 0.28rem;
 }
 
@@ -3728,7 +3767,7 @@ blockquote cite {
   border: 1px solid var(--line);
   border-radius: 8px;
   background:
-    linear-gradient(90deg, rgba(118, 215, 173, 0.2), transparent 58%),
+    linear-gradient(90deg, rgba(143, 191, 159, 0.2), transparent 58%),
     var(--white);
 }
 
@@ -3747,7 +3786,7 @@ legend,
 .contact-panel h2 {
   display: block;
   margin-bottom: 0.45rem;
-  color: #4b463d;
+  color: #4a4b40;
   font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -3839,7 +3878,7 @@ textarea:focus {
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 0.45rem 0.8rem;
-  color: #4f4a40;
+  color: #4c4c41;
   background: var(--white);
   font-weight: 700;
 }
@@ -3968,7 +4007,7 @@ dd {
   gap: 1rem;
   align-items: center;
   padding: 0.8rem;
-  border: 1px solid rgba(23, 25, 23, 0.1);
+  border: 1px solid rgba(30, 43, 33, 0.1);
   border-radius: 8px;
   background: var(--white);
 }
@@ -4157,7 +4196,7 @@ fieldset input {
   padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3.5rem);
   border-top: 1px solid var(--line);
   background:
-    radial-gradient(circle at 12% 0%, rgba(118, 215, 173, 0.24), transparent 22rem),
+    radial-gradient(circle at 12% 0%, rgba(143, 191, 159, 0.24), transparent 22rem),
     #eee7dc;
 }
 
@@ -4566,8 +4605,16 @@ fieldset input {
   }
 
   .brand-logo {
-    width: 128px;
+    width: 42px;
     height: 42px;
+  }
+
+  .brand-name strong {
+    font-size: 1.12rem;
+  }
+
+  .brand-name small {
+    display: none;
   }
 
   .nav-toggle,
@@ -5128,7 +5175,7 @@ fieldset input {
 /* Tienda — galería de piezas disponibles */
 #view-tienda {
   position: relative;
-  background-color: #f4efe7;
+  background-color: #f1e8d8;
   isolation: isolate;
 }
 
@@ -5157,7 +5204,7 @@ fieldset input {
   justify-content: space-between;
   gap: 1rem;
   padding-bottom: 0.8rem;
-  border-bottom: 1px solid rgba(21, 90, 67, 0.32);
+  border-bottom: 1px solid rgba(42, 74, 54, 0.32);
   color: var(--forest);
   font-size: 0.68rem;
   font-weight: 800;
@@ -5243,7 +5290,7 @@ fieldset input {
 }
 
 .shop-title-objects small {
-  color: #555148;
+  color: #525447;
   font-family: var(--sans);
   font-size: 0.13em;
   font-style: normal;
@@ -5262,7 +5309,7 @@ fieldset input {
 .shop-title-origin {
   gap: 0.22em;
   margin: 0.62em 0 0 0.52em;
-  color: #555148;
+  color: #525447;
   font-family: var(--sans);
   font-size: 0.16em;
   font-weight: 800;
@@ -5304,7 +5351,7 @@ fieldset input {
   max-width: 22rem;
   margin: 0 0 2.8rem auto;
   padding: 1.65rem 0 0 1.65rem;
-  border-top: 1px solid rgba(157, 59, 47, 0.48);
+  border-top: 1px solid rgba(142, 58, 44, 0.48);
 }
 
 .shop-curatorial-note::before {
@@ -5315,7 +5362,7 @@ fieldset input {
   height: 7px;
   content: "";
   border: 1px solid var(--volcano);
-  background: #f4efe7;
+  background: #f1e8d8;
 }
 
 .shop-note-mark {
@@ -5391,12 +5438,12 @@ fieldset input {
   width: min(1240px, calc(100% - 3rem));
   margin-inline: auto;
   padding: clamp(3rem, 6vw, 5.5rem) 0 clamp(5rem, 9vw, 8rem);
-  border-top: 1px solid rgba(21, 90, 67, 0.2);
+  border-top: 1px solid rgba(42, 74, 54, 0.2);
 }
 
 .shop-artworks-index {
   margin-bottom: clamp(2rem, 4vw, 3.5rem);
-  border-bottom-color: rgba(157, 59, 47, 0.28);
+  border-bottom-color: rgba(142, 58, 44, 0.28);
 }
 
 .shop-artwork-gallery {
@@ -5421,7 +5468,7 @@ fieldset input {
   display: block;
   aspect-ratio: 4 / 5;
   margin: 0 0.55rem 1.4rem 0;
-  background: #e7ddcf;
+  background: #e5d9c4;
   isolation: isolate;
 }
 
@@ -5433,13 +5480,13 @@ fieldset input {
   position: absolute;
   inset: 0.75rem -0.6rem -0.75rem 0.65rem;
   z-index: -1;
-  border: 1px solid rgba(157, 59, 47, 0.48);
-  background: #eee4d6;
+  border: 1px solid rgba(142, 58, 44, 0.48);
+  background: #ece1cd;
   transform: rotate(0.7deg);
 }
 
 .shop-artwork-piece:nth-child(even) .shop-artwork-frame {
-  border-color: rgba(21, 90, 67, 0.48);
+  border-color: rgba(42, 74, 54, 0.48);
   transform: rotate(-0.8deg);
 }
 
@@ -5483,7 +5530,7 @@ fieldset input {
 .shop-artwork-caption h3 {
   margin-bottom: 0.7rem;
   padding-bottom: 0.65rem;
-  border-bottom: 1px solid rgba(21, 90, 67, 0.22);
+  border-bottom: 1px solid rgba(42, 74, 54, 0.22);
   font-family: "Fraunces", Georgia, serif;
   font-size: clamp(1.7rem, 2.4vw, 2.35rem);
   font-weight: 500;
@@ -5540,7 +5587,7 @@ fieldset input {
   width: min(42rem, 100%);
   margin: clamp(2rem, 4vw, 3.5rem) 0 0 auto;
   padding-top: 0.9rem;
-  border-top: 1px solid rgba(157, 59, 47, 0.25);
+  border-top: 1px solid rgba(142, 58, 44, 0.25);
   color: #625e55;
   font-size: 0.78rem;
   font-style: italic;
@@ -5553,7 +5600,7 @@ fieldset input {
   width: min(1240px, calc(100% - 3rem));
   margin-inline: auto;
   padding: clamp(4rem, 8vw, 7rem) 0 clamp(5rem, 10vw, 9rem);
-  border-top: 1px solid rgba(21, 90, 67, 0.42);
+  border-top: 1px solid rgba(42, 74, 54, 0.42);
 }
 
 .shop-catalog-heading {
@@ -5608,8 +5655,8 @@ fieldset input {
   margin-right: clamp(1rem, 4vw, 3.5rem);
   padding: 1rem 0;
   border: 0;
-  border-top: 1px solid rgba(157, 59, 47, 0.4);
-  border-bottom: 1px solid rgba(157, 59, 47, 0.4);
+  border-top: 1px solid rgba(142, 58, 44, 0.4);
+  border-bottom: 1px solid rgba(142, 58, 44, 0.4);
   border-radius: 0;
   background: transparent;
   box-shadow: none;
@@ -5637,7 +5684,7 @@ fieldset input {
   width: 100%;
   min-height: 46px;
   border: 0;
-  border-bottom: 1px solid rgba(21, 90, 67, 0.13);
+  border-bottom: 1px solid rgba(42, 74, 54, 0.13);
   border-radius: 0;
   padding: 0.65rem 1.75rem 0.65rem 0;
   color: #5a594f;
@@ -5661,7 +5708,7 @@ fieldset input {
 
 #view-tienda .filter-chip:hover,
 #view-tienda .filter-chip.is-active {
-  border-color: rgba(21, 90, 67, 0.18);
+  border-color: rgba(42, 74, 54, 0.18);
   padding-left: 0.5rem;
   color: var(--forest);
   background: transparent;
@@ -5680,7 +5727,7 @@ fieldset input {
   align-items: center;
   margin-bottom: clamp(2rem, 4vw, 3.5rem);
   padding: 0 0 0.9rem;
-  border-bottom: 1px solid rgba(21, 90, 67, 0.25);
+  border-bottom: 1px solid rgba(42, 74, 54, 0.25);
 }
 
 #view-tienda .shop-toolbar p {
@@ -5755,7 +5802,7 @@ fieldset input {
 }
 
 .shop-piece-register span:last-child {
-  color: rgba(21, 90, 67, 0.62);
+  color: rgba(42, 74, 54, 0.62);
 }
 
 .shop-piece-image {
@@ -5764,7 +5811,7 @@ fieldset input {
   aspect-ratio: 4 / 5;
   overflow: hidden;
   margin-bottom: 1.15rem;
-  background: #e4dacd;
+  background: #e3d7c2;
 }
 
 .shop-piece-image::after {
@@ -5821,8 +5868,8 @@ fieldset input {
   gap: 0.75rem;
   min-height: 4.1rem;
   padding: 0.75rem 0;
-  border-top: 1px solid rgba(21, 90, 67, 0.2);
-  border-bottom: 1px solid rgba(21, 90, 67, 0.2);
+  border-top: 1px solid rgba(42, 74, 54, 0.2);
+  border-bottom: 1px solid rgba(42, 74, 54, 0.2);
 }
 
 .shop-piece-price,
@@ -6249,7 +6296,7 @@ fieldset input {
 
 /* Custom commissions — “De tu historia a una pieza” */
 #view-personalizadas {
-  background: #f2ede5;
+  background: #efe5d5;
 }
 
 #view-personalizadas .custom-dossier {
@@ -6258,9 +6305,9 @@ fieldset input {
   overflow: clip;
   color: var(--ink);
   background:
-    linear-gradient(90deg, transparent 0 7.8%, rgba(157, 59, 47, 0.045) 7.85% 7.94%, transparent 8%),
-    radial-gradient(circle at 89% 4%, rgba(200, 164, 95, 0.14), transparent 25rem),
-    #f2ede5;
+    linear-gradient(90deg, transparent 0 7.8%, rgba(142, 58, 44, 0.045) 7.85% 7.94%, transparent 8%),
+    radial-gradient(circle at 89% 4%, rgba(192, 160, 89, 0.14), transparent 25rem),
+    #efe5d5;
 }
 
 #view-personalizadas .custom-dossier::before {
@@ -6291,8 +6338,8 @@ fieldset input {
   justify-content: space-between;
   gap: 2rem;
   padding: 0.8rem 0;
-  border-top: 1px solid rgba(21, 90, 67, 0.48);
-  border-bottom: 1px solid rgba(21, 90, 67, 0.18);
+  border-top: 1px solid rgba(42, 74, 54, 0.48);
+  border-bottom: 1px solid rgba(42, 74, 54, 0.18);
   color: var(--forest);
   font-size: 0.65rem;
   font-weight: 850;
@@ -6562,7 +6609,7 @@ fieldset input {
   grid-column: 9 / 13;
   margin-top: clamp(3rem, 7vw, 7rem);
   padding-left: clamp(1rem, 3vw, 2.5rem);
-  border-left: 1px solid rgba(21, 90, 67, 0.4);
+  border-left: 1px solid rgba(42, 74, 54, 0.4);
 }
 
 #view-personalizadas .custom-possibilities > p {
@@ -6596,7 +6643,7 @@ fieldset input {
   gap: 0.8rem;
   align-items: center;
   padding: 0.72rem 0;
-  border-top: 1px solid rgba(21, 90, 67, 0.18);
+  border-top: 1px solid rgba(42, 74, 54, 0.18);
   color: var(--ink);
   font-size: 0.78rem;
   font-weight: 800;
@@ -6605,7 +6652,7 @@ fieldset input {
 }
 
 #view-personalizadas .custom-possibilities li:last-child {
-  border-bottom: 1px solid rgba(21, 90, 67, 0.18);
+  border-bottom: 1px solid rgba(42, 74, 54, 0.18);
 }
 
 #view-personalizadas .custom-possibilities li span {
@@ -6686,7 +6733,7 @@ fieldset input {
   margin: 2rem 0 0 1rem;
   padding: 1.5rem 0 0 1.2rem;
   border-top: 1px solid var(--yellow);
-  border-left: 1px solid rgba(21, 90, 67, 0.35);
+  border-left: 1px solid rgba(42, 74, 54, 0.35);
 }
 
 #view-personalizadas .custom-conversation-note span {
@@ -6736,7 +6783,7 @@ fieldset input {
 #view-personalizadas .custom-archive {
   margin-top: clamp(9rem, 17vw, 17rem);
   border-top: 1px solid var(--forest);
-  border-bottom: 1px solid rgba(21, 90, 67, 0.3);
+  border-bottom: 1px solid rgba(42, 74, 54, 0.3);
 }
 
 #view-personalizadas .custom-archive summary {
@@ -6756,7 +6803,7 @@ fieldset input {
 }
 
 #view-personalizadas .custom-archive summary:focus-visible {
-  outline: 3px solid rgba(207, 255, 65, 0.88);
+  outline: 3px solid var(--focus-ring);
   outline-offset: 4px;
 }
 
@@ -6845,7 +6892,7 @@ fieldset input {
   margin-bottom: clamp(5rem, 9vw, 9rem);
   padding: clamp(4rem, 8vw, 8rem) 0 clamp(5rem, 9vw, 8rem);
   border-top: 1px solid var(--forest);
-  border-bottom: 1px solid rgba(21, 90, 67, 0.28);
+  border-bottom: 1px solid rgba(42, 74, 54, 0.28);
 }
 
 #view-personalizadas .custom-request > header {
@@ -6931,7 +6978,7 @@ fieldset input {
 #view-personalizadas .custom-request-form textarea {
   width: 100%;
   border: 0;
-  border-bottom: 1px solid rgba(21, 90, 67, 0.42);
+  border-bottom: 1px solid rgba(42, 74, 54, 0.42);
   border-radius: 0;
   padding: 0.8rem 0;
   color: var(--ink);
@@ -6939,7 +6986,7 @@ fieldset input {
 }
 
 #view-personalizadas .custom-request-form textarea {
-  border: 1px solid rgba(21, 90, 67, 0.36);
+  border: 1px solid rgba(42, 74, 54, 0.36);
   padding: 0.9rem;
   resize: vertical;
 }
@@ -7312,7 +7359,7 @@ fieldset input {
 
 /* Artist profile — “La persona detrás de la obra” */
 #view-artista {
-  background: #f2ede5;
+  background: #efe5d5;
 }
 
 #view-artista .artist-intimate {
@@ -7321,9 +7368,9 @@ fieldset input {
   overflow: clip;
   color: var(--ink);
   background:
-    linear-gradient(90deg, transparent 0 12%, rgba(21, 90, 67, 0.035) 12.04% 12.12%, transparent 12.18%),
-    radial-gradient(circle at 9% 5%, rgba(200, 164, 95, 0.13), transparent 26rem),
-    #f2ede5;
+    linear-gradient(90deg, transparent 0 12%, rgba(42, 74, 54, 0.035) 12.04% 12.12%, transparent 12.18%),
+    radial-gradient(circle at 9% 5%, rgba(192, 160, 89, 0.13), transparent 26rem),
+    #efe5d5;
 }
 
 #view-artista .artist-intimate::before {
@@ -7353,8 +7400,8 @@ fieldset input {
   justify-content: space-between;
   gap: 2rem;
   padding: 0.8rem 0;
-  border-top: 1px solid rgba(21, 90, 67, 0.48);
-  border-bottom: 1px solid rgba(21, 90, 67, 0.18);
+  border-top: 1px solid rgba(42, 74, 54, 0.48);
+  border-bottom: 1px solid rgba(42, 74, 54, 0.18);
   color: var(--forest);
   font-size: 0.65rem;
   font-weight: 850;
@@ -7553,7 +7600,7 @@ fieldset input {
   align-self: end;
   margin: 0 0 clamp(3rem, 6vw, 6rem) 8%;
   padding-left: 1.4rem;
-  border-left: 1px solid rgba(21, 90, 67, 0.42);
+  border-left: 1px solid rgba(42, 74, 54, 0.42);
   opacity: 0;
   transform: translateY(1.5rem);
 }
@@ -7602,7 +7649,7 @@ fieldset input {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   padding: clamp(6rem, 11vw, 11rem) 0 clamp(8rem, 14vw, 14rem);
-  border-top: 1px solid rgba(21, 90, 67, 0.32);
+  border-top: 1px solid rgba(42, 74, 54, 0.32);
 }
 
 #view-artista .artist-letter-label {
@@ -7765,7 +7812,7 @@ fieldset input {
   grid-column: 9 / 13;
   margin: clamp(8rem, 15vw, 15rem) 0 0 1rem;
   padding-left: 1.2rem;
-  border-left: 1px solid rgba(21, 90, 67, 0.4);
+  border-left: 1px solid rgba(42, 74, 54, 0.4);
 }
 
 #view-artista .artist-arenal-note span {
@@ -7793,7 +7840,7 @@ fieldset input {
   margin-top: clamp(12rem, 22vw, 22rem);
   padding: clamp(3rem, 6vw, 5rem) 0;
   border-top: 1px solid var(--forest);
-  border-bottom: 1px solid rgba(21, 90, 67, 0.28);
+  border-bottom: 1px solid rgba(42, 74, 54, 0.28);
 }
 
 #view-artista .artist-inspirations > div:first-child > p {
@@ -7840,7 +7887,7 @@ fieldset input {
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: rgba(21, 90, 67, 0.42);
+  stroke: rgba(42, 74, 54, 0.42);
   stroke-linecap: round;
   stroke-width: 1.1;
 }
@@ -8320,7 +8367,7 @@ fieldset input {
   right: -3rem;
   width: min(24vw, 20rem);
   height: min(18vw, 13rem);
-  background: radial-gradient(circle at 42% 46%, rgba(118, 215, 173, 0.34), transparent 68%);
+  background: radial-gradient(circle at 42% 46%, rgba(143, 191, 159, 0.34), transparent 68%);
 }
 
 .social-section {
@@ -8333,7 +8380,7 @@ fieldset input {
   left: -4rem;
   width: min(28vw, 22rem);
   height: min(20vw, 15rem);
-  background: radial-gradient(circle at 54% 50%, rgba(207, 255, 65, 0.3), transparent 66%);
+  background: radial-gradient(circle at 54% 50%, rgba(194, 217, 98, 0.3), transparent 66%);
   animation-duration: 34s;
   animation-direction: alternate-reverse;
 }
@@ -8368,8 +8415,8 @@ fieldset input {
   aspect-ratio: 0.82 / 1;
   border: 0.4rem solid var(--white);
   border-radius: 4px;
-  background: #ddd5c9;
-  box-shadow: 0 18px 34px rgba(39, 32, 22, 0.16);
+  background: #dcd0b9;
+  box-shadow: 0 18px 34px rgba(34, 32, 22, 0.16);
   clip-path: polygon(2% 3%, 96% 0, 100% 14%, 98% 88%, 90% 100%, 5% 97%, 0 82%, 2% 20%);
   transform: rotate(-1.6deg);
 }
@@ -8413,7 +8460,7 @@ fieldset input {
   right: 8%;
   width: min(20vw, 16rem);
   height: min(15vw, 11rem);
-  background: radial-gradient(circle at 48% 52%, rgba(217, 111, 85, 0.22), transparent 68%);
+  background: radial-gradient(circle at 48% 52%, rgba(196, 103, 75, 0.22), transparent 68%);
   animation-duration: 29s;
 }
 
@@ -8450,7 +8497,7 @@ fieldset input {
 
 .shop-artwork-piece:hover .shop-artwork-frame,
 .shop-artwork-piece:focus-within .shop-artwork-frame {
-  border-color: rgba(21, 90, 67, 0.7);
+  border-color: rgba(42, 74, 54, 0.7);
   translate: 0.3rem 0.28rem;
 }
 
@@ -8485,8 +8532,8 @@ fieldset input {
 
 .shop-piece:hover .shop-piece-image::after,
 .shop-piece:focus-within .shop-piece-image::after {
-  border-color: rgba(207, 255, 65, 0.62);
-  box-shadow: inset 0 0 0 5px rgba(207, 255, 65, 0.1);
+  border-color: rgba(194, 217, 98, 0.62);
+  box-shadow: inset 0 0 0 5px rgba(194, 217, 98, 0.1);
 }
 
 /* La ficha de catálogo se levanta muy poco al pasar el cursor. Se usa
@@ -8500,7 +8547,7 @@ fieldset input {
 
 .product-card:hover,
 .product-card:focus-within {
-  box-shadow: 0 26px 48px rgba(52, 43, 28, 0.12);
+  box-shadow: 0 26px 48px rgba(44, 42, 28, 0.12);
   transform: translateY(-0.28rem);
 }
 
