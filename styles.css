@@ -4189,35 +4189,142 @@ fieldset input {
 }
 
 .site-footer {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr auto;
-  gap: 2rem;
-  align-items: start;
-  padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 4vw, 3.5rem);
+  padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.25rem);
   border-top: 1px solid var(--line);
   background:
     radial-gradient(circle at 12% 0%, rgba(143, 191, 159, 0.24), transparent 22rem),
     #eee7dc;
 }
 
-.site-footer p {
-  max-width: 460px;
-  margin: 0.75rem 0 0;
-}
-
-.site-footer nav {
+/* Tres bloques con jerarquía propia: identidad, colección y estudio. */
+.footer-inner {
   display: grid;
-  gap: 0.4rem;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+  width: min(1180px, 100%);
+  margin-inline: auto;
 }
 
-.site-footer nav a {
-  color: var(--forest);
-  font-weight: 800;
+.footer-brand {
+  display: inline-block;
 }
 
-.footer-note {
+.footer-tagline {
+  max-width: 38ch;
+  margin: 1.15rem 0 0;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.15rem;
+  color: var(--forest);
+  font-size: 0.9rem;
+  font-weight: 800;
+  transition: color 240ms ease;
+}
+
+.footer-social svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  transition: transform 420ms cubic-bezier(0.22, 0.68, 0.16, 1);
+}
+
+.footer-social:hover,
+.footer-social:focus-visible {
+  color: var(--ink);
+}
+
+.footer-social:hover svg,
+.footer-social:focus-visible svg {
+  transform: translateY(-2px) rotate(-4deg);
+}
+
+/* Encabezados de columna, en el mismo registro que los rótulos del sitio. */
+.footer-heading {
+  margin: 0 0 1rem;
+  color: var(--ink);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.footer-heading::after {
+  display: block;
+  width: 1.75rem;
+  height: 1px;
+  margin-top: 0.55rem;
+  content: "";
+  background: var(--sand);
+}
+
+.footer-column {
+  display: grid;
+  gap: 0.62rem;
+  justify-items: start;
+}
+
+.footer-column a {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: color 240ms ease;
+}
+
+.footer-column a:hover,
+.footer-column a:focus-visible {
+  color: var(--forest);
+}
+
+/* Línea de cierre: derechos a la izquierda, autoría a la derecha. */
+.footer-baseline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  align-items: baseline;
+  justify-content: space-between;
+  width: min(1180px, 100%);
+  margin: clamp(2.5rem, 5vw, 4rem) auto 0;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--line);
+}
+
+.footer-baseline p {
+  margin: 0;
+}
+
+.footer-rights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+}
+
+.footer-credit {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.footer-credit strong {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 
 @keyframes hero-lime-breathe {
@@ -4510,7 +4617,7 @@ fieldset input {
   .newsletter,
   .newsletter form,
   .mural-cta,
-  .site-footer {
+  .footer-inner {
     grid-template-columns: 1fr;
   }
 
@@ -4583,8 +4690,14 @@ fieldset input {
     justify-self: start;
   }
 
-  .site-footer {
-    gap: 1.2rem;
+  .footer-inner {
+    gap: 2.25rem;
+  }
+
+  .footer-baseline {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
   }
 }
 
